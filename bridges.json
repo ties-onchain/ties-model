@@ -1,5 +1,5 @@
 {
- "taken": "2026-11-27T21:32Z",
+ "taken": "2026-11-28T21:33Z",
  "funds": {
   "BUIDL": {
    "checked": [
@@ -26,7 +26,7 @@
     {
      "chain": "solana",
      "holder": "2sZuHDhNnfA8AKfwdmKsc1JxQtDEbHxffbQtvUyNhPYo",
-     "balance": "56422191.8911",
+     "balance": "56426254.3811",
      "name": "",
      "matches": [
       "arbitrum",
@@ -34,7 +34,7 @@
       "tempo"
      ],
      "exact": false,
-     "gap": "51983.638900",
+     "gap": "47921.148900",
      "why": "balance equals supply on arbitrum, optimism, tempo"
     }
    ],
@@ -88,11 +88,10 @@
   "USDY": {
    "checked": [
     "ethereum",
+    "solana",
     "stellar"
    ],
-   "skipped": [
-    "solana: no Solana provider answered"
-   ],
+   "skipped": [],
    "flags": [],
    "chains": [
     "aptos",
