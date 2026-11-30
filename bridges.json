@@ -1,5 +1,5 @@
 {
- "taken": "2026-11-29T21:33Z",
+ "taken": "2026-11-30T21:36Z",
  "funds": {
   "BUIDL": {
    "checked": [
@@ -11,7 +11,7 @@
     {
      "chain": "solana",
      "holder": "8BJHEhSWJug1Tb6atcyLjZcCNcoX6Gfzo48CXAmU6ZSj",
-     "balance": "116117847.51",
+     "balance": "116154666.75",
      "name": "",
      "matches": [
       "aptos",
@@ -20,22 +20,8 @@
       "tempo"
      ],
      "exact": false,
-     "gap": "99475.530000",
+     "gap": "100474.410000",
      "why": "balance equals supply on aptos, arbitrum, optimism, tempo"
-    },
-    {
-     "chain": "solana",
-     "holder": "2sZuHDhNnfA8AKfwdmKsc1JxQtDEbHxffbQtvUyNhPYo",
-     "balance": "56426254.3811",
-     "name": "",
-     "matches": [
-      "arbitrum",
-      "optimism",
-      "tempo"
-     ],
-     "exact": false,
-     "gap": "47921.148900",
-     "why": "balance equals supply on arbitrum, optimism, tempo"
     }
    ],
    "chains": [
@@ -88,10 +74,11 @@
   "USDY": {
    "checked": [
     "ethereum",
-    "solana",
     "stellar"
    ],
-   "skipped": [],
+   "skipped": [
+    "solana: no Solana provider answered"
+   ],
    "flags": [],
    "chains": [
     "aptos",
