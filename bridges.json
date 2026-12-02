@@ -1,5 +1,5 @@
 {
- "taken": "2026-12-01T21:39Z",
+ "taken": "2026-12-02T21:39Z",
  "funds": {
   "BUIDL": {
    "checked": [
@@ -11,7 +11,7 @@
     {
      "chain": "solana",
      "holder": "8BJHEhSWJug1Tb6atcyLjZcCNcoX6Gfzo48CXAmU6ZSj",
-     "balance": "116167014.69",
+     "balance": "116179354.88",
      "name": "",
      "matches": [
       "aptos",
@@ -20,7 +20,7 @@
       "tempo"
      ],
      "exact": false,
-     "gap": "100807.630000",
+     "gap": "101140.900000",
      "why": "balance equals supply on aptos, arbitrum, optimism, tempo"
     }
    ],
@@ -46,34 +46,31 @@
    "flags": [
     {
      "chain": "stellar",
-     "holder": "GC2JPRDPKAUN4TWFJQVJAX66MHUDVM2CFV46WHV4HEFPQRL4J2IHSBZF",
-     "balance": "51266865.3175365",
+     "holder": "GAQQAZ5MLSWVG6T4XB4SWYCF5QWBIWSWE66LNJY5LA3UV2GARNOPV4I4",
+     "balance": "50729790.4853825",
      "name": "",
      "matches": [
       "arbitrum",
       "avalanche",
-      "base",
-      "solana"
+      "base"
      ],
      "exact": false,
-     "gap": "20266.810890400215459474",
-     "why": "balance equals supply on arbitrum, avalanche, base, solana"
+     "gap": "9822.775431087079042388",
+     "why": "balance equals supply on arbitrum, avalanche, base"
     },
     {
      "chain": "stellar",
-     "holder": "GDHK25FXUAEX4RXCHJXK2RDGRKFVWO25FX72MA2XHXX57BUW42ZSJ36I",
-     "balance": "81761351.4991190",
+     "holder": "GCUFHFEBUERP7NHENUIJI47KIDWOJATECVPFIKGLJGWVVK7USUJPRHEE",
+     "balance": "37782809.9845575",
      "name": "",
      "matches": [
       "aptos",
       "arbitrum",
-      "avalanche",
-      "base",
-      "ethereum"
+      "avalanche"
      ],
      "exact": false,
-     "gap": "90188.442846588613533119",
-     "why": "balance equals supply on aptos, arbitrum, avalanche, base, ethereum"
+     "gap": "55114.139142860816863940",
+     "why": "balance equals supply on aptos, arbitrum, avalanche"
     }
    ],
    "chains": [
@@ -106,11 +103,10 @@
   "USDY": {
    "checked": [
     "ethereum",
+    "solana",
     "stellar"
    ],
-   "skipped": [
-    "solana: no Solana provider answered"
-   ],
+   "skipped": [],
    "flags": [],
    "chains": [
     "aptos",
