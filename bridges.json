@@ -1,5 +1,5 @@
 {
- "taken": "2026-12-05T21:39Z",
+ "taken": "2026-12-06T21:38Z",
  "funds": {
   "BUIDL": {
    "checked": [
@@ -47,7 +47,7 @@
     {
      "chain": "stellar",
      "holder": "GAQQAZ5MLSWVG6T4XB4SWYCF5QWBIWSWE66LNJY5LA3UV2GARNOPV4I4",
-     "balance": "63451372.1329644",
+     "balance": "63458149.7710085",
      "name": "",
      "matches": [
       "aptos",
@@ -55,13 +55,13 @@
       "base"
      ],
      "exact": false,
-     "gap": "3016.076140862589608247",
+     "gap": "3016.398306787448197514",
      "why": "balance equals supply on aptos, arbitrum, base"
     },
     {
      "chain": "stellar",
      "holder": "GCUFHFEBUERP7NHENUIJI47KIDWOJATECVPFIKGLJGWVVK7USUJPRHEE",
-     "balance": "37795576.0859954",
+     "balance": "37799613.2679470",
      "name": "",
      "matches": [
       "aptos",
@@ -69,7 +69,7 @@
       "avalanche"
      ],
      "exact": false,
-     "gap": "54547.699628310393947051",
+     "gap": "54553.526209360065182160",
      "why": "balance equals supply on aptos, arbitrum, avalanche"
     }
    ],
@@ -103,11 +103,10 @@
   "USDY": {
    "checked": [
     "ethereum",
+    "solana",
     "stellar"
    ],
-   "skipped": [
-    "solana: no Solana provider answered"
-   ],
+   "skipped": [],
    "flags": [
     {
      "chain": "ethereum",
@@ -121,7 +120,7 @@
       "tempo"
      ],
      "exact": false,
-     "gap": "9100.420953304832274218",
+     "gap": "9099.551799304832274218",
      "why": "balance equals supply on mantle, solana, sui, tempo"
     }
    ],
