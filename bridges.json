@@ -1,5 +1,5 @@
 {
- "taken": "2026-12-07T21:39Z",
+ "taken": "2026-12-08T21:39Z",
  "funds": {
   "BUIDL": {
    "checked": [
@@ -9,9 +9,23 @@
    "skipped": [],
    "flags": [
     {
+     "chain": "ethereum",
+     "holder": "0x2E187b8AF634aADa639789E1bF3B5b402d1Ac4A8",
+     "balance": "311940178.830000",
+     "name": "",
+     "matches": [
+      "arbitrum",
+      "bsc",
+      "optimism"
+     ],
+     "exact": false,
+     "gap": "704497.185000",
+     "why": "balance equals supply on arbitrum, bsc, optimism"
+    },
+    {
      "chain": "solana",
      "holder": "8BJHEhSWJug1Tb6atcyLjZcCNcoX6Gfzo48CXAmU6ZSj",
-     "balance": "116240219.05",
+     "balance": "116252342.9",
      "name": "",
      "matches": [
       "aptos",
@@ -20,7 +34,7 @@
       "tempo"
      ],
      "exact": false,
-     "gap": "102807.470000",
+     "gap": "103140.950000",
      "why": "balance equals supply on aptos, arbitrum, optimism, tempo"
     }
    ],
@@ -47,30 +61,29 @@
     {
      "chain": "stellar",
      "holder": "GAQQAZ5MLSWVG6T4XB4SWYCF5QWBIWSWE66LNJY5LA3UV2GARNOPV4I4",
-     "balance": "63464928.1330145",
+     "balance": "65671695.9694857",
      "name": "",
      "matches": [
       "aptos",
       "arbitrum",
+      "avalanche",
       "base"
      ],
      "exact": false,
-     "gap": "3016.720507148688923818",
-     "why": "balance equals supply on aptos, arbitrum, base"
+     "gap": "72428.611969339735602930",
+     "why": "balance equals supply on aptos, arbitrum, avalanche, base"
     },
     {
      "chain": "stellar",
-     "holder": "GCUFHFEBUERP7NHENUIJI47KIDWOJATECVPFIKGLJGWVVK7USUJPRHEE",
-     "balance": "37803650.8811352",
+     "holder": "GC73KHPZ7MV6DP2VFJKOZAXZ4VVYAJOXY52WTFTHAHADUOXWTFY5KUP6",
+     "balance": "14844506.4946390",
      "name": "",
      "matches": [
-      "aptos",
-      "arbitrum",
-      "avalanche"
+      "aptos"
      ],
      "exact": false,
-     "gap": "54559.353412846102330694",
-     "why": "balance equals supply on aptos, arbitrum, avalanche"
+     "gap": "17469.235935014",
+     "why": "balance equals supply on aptos"
     }
    ],
    "chains": [
@@ -120,7 +133,22 @@
       "tempo"
      ],
      "exact": false,
-     "gap": "8767.116347304832274218",
+     "gap": "34490.113599695167725782",
+     "why": "balance equals supply on mantle, solana, sui, tempo"
+    },
+    {
+     "chain": "ethereum",
+     "holder": "0xEeB066aDa2D5C5eD9E4D9ee042bdEED430ae8512",
+     "balance": "18193984.010261924704536796",
+     "name": "",
+     "matches": [
+      "mantle",
+      "solana",
+      "sui",
+      "tempo"
+     ],
+     "exact": false,
+     "gap": "33280.674104229950691931",
      "why": "balance equals supply on mantle, solana, sui, tempo"
     }
    ],
