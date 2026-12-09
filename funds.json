@@ -79,15 +79,27 @@
           "rpcs": [
             "https://bsc.publicnode.com"
           ],
-          "span": 50000,
+          "span": 10000,
           "one_query": true,
           "labels": false,
           "max_age_days": 2,
-          "note": "bsc.publicnode.com keeps about 2 days of logs and returns [] (no error) for older ranges, measured 2026-11-20; official dataseeds refuse eth_getLogs; Etherscan v2 free tier excludes BNB Chain",
+          "note": "bsc.publicnode.com keeps about 2 days of logs and returns [] (no error) for older ranges, measured 2026-11-20; official dataseeds refuse eth_getLogs; Etherscan v2 free tier excludes BNB Chain; 2026-12-09: bsc.publicnode.com now refuses ranges over 10,000 blocks (failed every morning since at least 5 Dec), span cut to 10000",
           "lost_days": {
             "2026-11-16": "archived as empty by a node that had pruned its logs (supply moved, events 0); no free BNB Chain log source keeps that day (checked 2026-11-20)",
             "2026-11-17": "archived as empty by a node that had pruned its logs (supply moved, events 0); no free BNB Chain log source keeps that day (checked 2026-11-20)",
-            "2026-11-18": "archived as empty by a node that had pruned its logs (supply moved, events 0); no free BNB Chain log source keeps that day (checked 2026-11-20)"
+            "2026-11-18": "archived as empty by a node that had pruned its logs (supply moved, events 0); no free BNB Chain log source keeps that day (checked 2026-11-20)",
+            "2026-11-25": "not captured: bsc.publicnode.com cut eth_getLogs to 10,000 blocks and the capture failed every morning; by the fix (9 Dec) the node had pruned the day; no free BNB Chain log source keeps it",
+            "2026-11-26": "not captured: bsc.publicnode.com cut eth_getLogs to 10,000 blocks and the capture failed every morning; by the fix (9 Dec) the node had pruned the day; no free BNB Chain log source keeps it",
+            "2026-11-27": "not captured: bsc.publicnode.com cut eth_getLogs to 10,000 blocks and the capture failed every morning; by the fix (9 Dec) the node had pruned the day; no free BNB Chain log source keeps it",
+            "2026-11-28": "not captured: bsc.publicnode.com cut eth_getLogs to 10,000 blocks and the capture failed every morning; by the fix (9 Dec) the node had pruned the day; no free BNB Chain log source keeps it",
+            "2026-11-29": "not captured: bsc.publicnode.com cut eth_getLogs to 10,000 blocks and the capture failed every morning; by the fix (9 Dec) the node had pruned the day; no free BNB Chain log source keeps it",
+            "2026-11-30": "not captured: bsc.publicnode.com cut eth_getLogs to 10,000 blocks and the capture failed every morning; by the fix (9 Dec) the node had pruned the day; no free BNB Chain log source keeps it",
+            "2026-12-01": "not captured: bsc.publicnode.com cut eth_getLogs to 10,000 blocks and the capture failed every morning; by the fix (9 Dec) the node had pruned the day; no free BNB Chain log source keeps it",
+            "2026-12-02": "not captured: bsc.publicnode.com cut eth_getLogs to 10,000 blocks and the capture failed every morning; by the fix (9 Dec) the node had pruned the day; no free BNB Chain log source keeps it",
+            "2026-12-03": "not captured: bsc.publicnode.com cut eth_getLogs to 10,000 blocks and the capture failed every morning; by the fix (9 Dec) the node had pruned the day; no free BNB Chain log source keeps it",
+            "2026-12-04": "not captured: bsc.publicnode.com cut eth_getLogs to 10,000 blocks and the capture failed every morning; by the fix (9 Dec) the node had pruned the day; no free BNB Chain log source keeps it",
+            "2026-12-05": "not captured: bsc.publicnode.com cut eth_getLogs to 10,000 blocks and the capture failed every morning; by the fix (9 Dec) the node had pruned the day; no free BNB Chain log source keeps it",
+            "2026-12-06": "not captured: bsc.publicnode.com cut eth_getLogs to 10,000 blocks and the capture failed every morning; by the fix (9 Dec) the node had pruned the day; no free BNB Chain log source keeps it"
           }
         }
       },
@@ -912,5 +924,642 @@
         ]
       }
     ]
+  },
+  "USTBL": {
+    "label": "Spiko USTBL",
+    "full_name": "Spiko US T-Bills Money Market Fund",
+    "note": "Issued by Spiko, a French SICAV (EU UCITS). Its prospectus names these contracts as the shareholder register of each share class",
+    "expect_name": [
+      "Spiko"
+    ],
+    "rwa_slug": null,
+    "address_source": "Spiko SICAV prospectus (May 2026, copy filed with Bulgaria's FSC: fsc.bg/wp-content/uploads/2026/06/5-prospectus_spiko_sicav_en-add.pdf), section 3.2.1: public addresses of the share register per share class, parsed 2026-12-09",
+    "tokens": [
+      {
+        "chain": "ethereum",
+        "class": "USTBL",
+        "kind": "evm",
+        "address": "0xe4880249745eAc5F1eD9d8F7DF844792D560e750",
+        "rpcs": [
+          "https://ethereum-rpc.publicnode.com",
+          "https://eth.drpc.org"
+        ]
+      },
+      {
+        "chain": "polygon",
+        "class": "USTBL",
+        "kind": "evm",
+        "address": "0xe4880249745eAc5F1eD9d8F7DF844792D560e750",
+        "rpcs": [
+          "https://polygon-bor-rpc.publicnode.com",
+          "https://polygon.drpc.org"
+        ]
+      },
+      {
+        "chain": "arbitrum",
+        "class": "USTBL",
+        "kind": "evm",
+        "address": "0x021289588cd81dC1AC87ea91e91607eEF68303F5",
+        "rpcs": [
+          "https://arb1.arbitrum.io/rpc",
+          "https://arb-pokt.nodies.app"
+        ]
+      },
+      {
+        "chain": "starknet",
+        "class": "USTBL",
+        "kind": "starknet",
+        "address": "0x020ff2f6021ada9edbceaf31b96f9f67b746662a6e6b2bc9d30c0d3e290a71f6",
+        "rpcs": [
+          "https://starknet-rpc.publicnode.com",
+          "https://api.zan.top/public/starknet-mainnet"
+        ]
+      },
+      {
+        "chain": "base",
+        "class": "USTBL",
+        "kind": "evm",
+        "address": "0xe4880249745eAc5F1eD9d8F7DF844792D560e750",
+        "rpcs": [
+          "https://mainnet.base.org",
+          "https://base.drpc.org"
+        ]
+      },
+      {
+        "chain": "etherlink",
+        "class": "USTBL",
+        "kind": "evm",
+        "address": "0xe4880249745eAc5F1eD9d8F7DF844792D560e750",
+        "rpcs": [
+          "https://node.mainnet.etherlink.com",
+          "https://rpc.ankr.com/etherlink_mainnet"
+        ]
+      },
+      {
+        "chain": "stellar",
+        "class": "USTBL",
+        "kind": "soroban",
+        "address": "CARUUX2FZNPH6DGJOEUFSIUQWYHNL5AVDV7PMVSHWL7OBYIBFC76F4TO",
+        "rpcs": [
+          "https://soroban-rpc.mainnet.stellar.gateway.fm",
+          "https://rpc.lightsail.network"
+        ]
+      },
+      {
+        "chain": "ethereum",
+        "class": "USTBL-EUR",
+        "kind": "evm",
+        "address": "0x0183ace58bc8B8F1f84CC8b9eD1210E1c87dF7e0",
+        "rpcs": [
+          "https://ethereum-rpc.publicnode.com",
+          "https://eth.drpc.org"
+        ]
+      },
+      {
+        "chain": "polygon",
+        "class": "USTBL-EUR",
+        "kind": "evm",
+        "address": "0x75cB1BD539eE2cb22031603a7b437F1F7077B05e",
+        "rpcs": [
+          "https://polygon-bor-rpc.publicnode.com",
+          "https://polygon.drpc.org"
+        ]
+      },
+      {
+        "chain": "arbitrum",
+        "class": "USTBL-EUR",
+        "kind": "evm",
+        "address": "0xA8De1f55Aa0E381cb456e1DcC9ff781eA0079068",
+        "rpcs": [
+          "https://arb1.arbitrum.io/rpc",
+          "https://arb-pokt.nodies.app"
+        ]
+      },
+      {
+        "chain": "starknet",
+        "class": "USTBL-EUR",
+        "kind": "starknet",
+        "address": "0x05442f0c652ee87b2b368960474e873c93982e27c622875d2b1a501de3731714",
+        "rpcs": [
+          "https://starknet-rpc.publicnode.com",
+          "https://api.zan.top/public/starknet-mainnet"
+        ]
+      },
+      {
+        "chain": "base",
+        "class": "USTBL-EUR",
+        "kind": "evm",
+        "address": "0xA260D72df8FF2696f3A8d0BE46B7bc4d743Be764",
+        "rpcs": [
+          "https://mainnet.base.org",
+          "https://base.drpc.org"
+        ]
+      },
+      {
+        "chain": "etherlink",
+        "class": "USTBL-EUR",
+        "kind": "evm",
+        "address": "0xA260D72df8FF2696f3A8d0BE46B7bc4d743Be764",
+        "rpcs": [
+          "https://node.mainnet.etherlink.com",
+          "https://rpc.ankr.com/etherlink_mainnet"
+        ]
+      },
+      {
+        "chain": "stellar",
+        "class": "USTBL-EUR",
+        "kind": "soroban",
+        "address": "CCFIYXF32QI45KXO43J7XY3DMH6W6DKT7XFDEHA65UG4ONNPWBWR4YMA",
+        "rpcs": [
+          "https://soroban-rpc.mainnet.stellar.gateway.fm",
+          "https://rpc.lightsail.network"
+        ],
+        "not_issued": "No TotalSupply entry in the contract's instance storage (checked 8 and 9 Dec, both Stellar RPCs): the class looks never issued on Stellar. Health stays quiet only while the read fails on TotalSupply; any other error, or a real supply, shows as usual. The page still lists it."
+      }
+    ],
+    "issuer": "Spiko",
+    "class_currency": {
+      "USTBL": "USD",
+      "USTBL-EUR": "EUR"
+    }
+  },
+  "UKTBL": {
+    "label": "Spiko UKTBL",
+    "full_name": "Spiko UK T-Bills Money Market Fund",
+    "note": "Issued by Spiko, a French SICAV (EU UCITS). Its prospectus names these contracts as the shareholder register of each share class",
+    "expect_name": [
+      "Spiko"
+    ],
+    "rwa_slug": null,
+    "address_source": "Spiko SICAV prospectus (May 2026, copy filed with Bulgaria's FSC: fsc.bg/wp-content/uploads/2026/06/5-prospectus_spiko_sicav_en-add.pdf), section 3.2.3: public addresses of the share register per share class, parsed 2026-12-09",
+    "tokens": [
+      {
+        "chain": "ethereum",
+        "class": "UKTBL",
+        "kind": "evm",
+        "address": "0xf695Df6c0f3bB45918A7A82e83348FC59517734E",
+        "rpcs": [
+          "https://ethereum-rpc.publicnode.com",
+          "https://eth.drpc.org"
+        ]
+      },
+      {
+        "chain": "polygon",
+        "class": "UKTBL",
+        "kind": "evm",
+        "address": "0x970E2aDC2fdF53AEa6B5fa73ca6dc30eAFEDfe3D",
+        "rpcs": [
+          "https://polygon-bor-rpc.publicnode.com",
+          "https://polygon.drpc.org"
+        ]
+      },
+      {
+        "chain": "arbitrum",
+        "class": "UKTBL",
+        "kind": "evm",
+        "address": "0x903d5990119bC799423e9C25c56518Ba7DD19474",
+        "rpcs": [
+          "https://arb1.arbitrum.io/rpc",
+          "https://arb-pokt.nodies.app"
+        ]
+      },
+      {
+        "chain": "starknet",
+        "class": "UKTBL",
+        "kind": "starknet",
+        "address": "0x0153d6e0462080bb2842109e9b64f589ef5aa06bb32b26bbdb894aca92674395",
+        "rpcs": [
+          "https://starknet-rpc.publicnode.com",
+          "https://api.zan.top/public/starknet-mainnet"
+        ]
+      },
+      {
+        "chain": "base",
+        "class": "UKTBL",
+        "kind": "evm",
+        "address": "0xA8De1f55Aa0E381cb456e1DcC9ff781eA0079068",
+        "rpcs": [
+          "https://mainnet.base.org",
+          "https://base.drpc.org"
+        ]
+      },
+      {
+        "chain": "etherlink",
+        "class": "UKTBL",
+        "kind": "evm",
+        "address": "0x970E2aDC2fdF53AEa6B5fa73ca6dc30eAFEDfe3D",
+        "rpcs": [
+          "https://node.mainnet.etherlink.com",
+          "https://rpc.ankr.com/etherlink_mainnet"
+        ]
+      },
+      {
+        "chain": "stellar",
+        "class": "UKTBL",
+        "kind": "soroban",
+        "address": "CDT3KU6TQZNOHKNOHNAFFDQZDURVC3MSTL4ML7TUTZGNOPBZCLABP4FR",
+        "rpcs": [
+          "https://soroban-rpc.mainnet.stellar.gateway.fm",
+          "https://rpc.lightsail.network"
+        ]
+      },
+      {
+        "chain": "ethereum",
+        "class": "UKTBL-EUR",
+        "kind": "evm",
+        "address": "0x8513fCDD66E148E4b5E4940be21F50C20D112731",
+        "rpcs": [
+          "https://ethereum-rpc.publicnode.com",
+          "https://eth.drpc.org"
+        ]
+      },
+      {
+        "chain": "polygon",
+        "class": "UKTBL-EUR",
+        "kind": "evm",
+        "address": "0x7A16Df1C2Cd8B9EEb9ED9942c82C2e7c90Bb93Db",
+        "rpcs": [
+          "https://polygon-bor-rpc.publicnode.com",
+          "https://polygon.drpc.org"
+        ]
+      },
+      {
+        "chain": "arbitrum",
+        "class": "UKTBL-EUR",
+        "kind": "evm",
+        "address": "0x8226E968eFD24d9bAF156Eca15179D1cc1bFD828",
+        "rpcs": [
+          "https://arb1.arbitrum.io/rpc",
+          "https://arb-pokt.nodies.app"
+        ]
+      },
+      {
+        "chain": "starknet",
+        "class": "UKTBL-EUR",
+        "kind": "starknet",
+        "address": "0x02ab503476f6b46b15e7d466b77b6e199025ab910090f76822c72074860de0a2",
+        "rpcs": [
+          "https://starknet-rpc.publicnode.com",
+          "https://api.zan.top/public/starknet-mainnet"
+        ]
+      },
+      {
+        "chain": "base",
+        "class": "UKTBL-EUR",
+        "kind": "evm",
+        "address": "0x0e389C83Bc1d16d86412476F6103027555C03265",
+        "rpcs": [
+          "https://mainnet.base.org",
+          "https://base.drpc.org"
+        ]
+      },
+      {
+        "chain": "etherlink",
+        "class": "UKTBL-EUR",
+        "kind": "evm",
+        "address": "0x8226E968eFD24d9bAF156Eca15179D1cc1bFD828",
+        "rpcs": [
+          "https://node.mainnet.etherlink.com",
+          "https://rpc.ankr.com/etherlink_mainnet"
+        ]
+      },
+      {
+        "chain": "stellar",
+        "class": "UKTBL-EUR",
+        "kind": "soroban",
+        "address": "CCPLGWIIZX6GUIV6JUWJBCGW3PB24ZTHKOVGQQNTTAZIJRRLFJ4PIUMZ",
+        "rpcs": [
+          "https://soroban-rpc.mainnet.stellar.gateway.fm",
+          "https://rpc.lightsail.network"
+        ],
+        "not_issued": "No TotalSupply entry in the contract's instance storage (checked 8 and 9 Dec, both Stellar RPCs): the class looks never issued on Stellar. Health stays quiet only while the read fails on TotalSupply; any other error, or a real supply, shows as usual. The page still lists it."
+      }
+    ],
+    "issuer": "Spiko",
+    "class_currency": {
+      "UKTBL": "GBP",
+      "UKTBL-EUR": "EUR"
+    }
+  },
+  "SAFO": {
+    "label": "Spiko SAFO",
+    "full_name": "Spiko Amundi Overnight Swap Fund",
+    "note": "Issued by Spiko, a French SICAV (EU UCITS). Its prospectus names these contracts as the shareholder register of each share class",
+    "expect_name": [
+      "Spiko"
+    ],
+    "rwa_slug": null,
+    "address_source": "Spiko SICAV prospectus (May 2026, copy filed with Bulgaria's FSC: fsc.bg/wp-content/uploads/2026/06/5-prospectus_spiko_sicav_en-add.pdf), section 3.2.4: public addresses of the share register per share class, parsed 2026-12-09",
+    "tokens": [
+      {
+        "chain": "ethereum",
+        "class": "SAFO-EUR",
+        "kind": "evm",
+        "address": "0x0990b149e915cb08e2143a5c6f669c907eddc8b0",
+        "rpcs": [
+          "https://ethereum-rpc.publicnode.com",
+          "https://eth.drpc.org"
+        ]
+      },
+      {
+        "chain": "polygon",
+        "class": "SAFO-EUR",
+        "kind": "evm",
+        "address": "0x272ea767712cc4839f4a27ee35eb73116158c8a2",
+        "rpcs": [
+          "https://polygon-bor-rpc.publicnode.com",
+          "https://polygon.drpc.org"
+        ]
+      },
+      {
+        "chain": "arbitrum",
+        "class": "SAFO-EUR",
+        "kind": "evm",
+        "address": "0x1412632f2b89e87bfa20c1318a43ced25f1d7b76",
+        "rpcs": [
+          "https://arb1.arbitrum.io/rpc",
+          "https://arb-pokt.nodies.app"
+        ]
+      },
+      {
+        "chain": "starknet",
+        "class": "SAFO-EUR",
+        "kind": "starknet",
+        "address": "0x0128f41ef8017ab56140ffad6439305a3196ed862841ba61ff4d78e380c346a6",
+        "rpcs": [
+          "https://starknet-rpc.publicnode.com",
+          "https://api.zan.top/public/starknet-mainnet"
+        ]
+      },
+      {
+        "chain": "base",
+        "class": "SAFO-EUR",
+        "kind": "evm",
+        "address": "0xd879846cbe20751bde8a9342a3cca00a3e56ca47",
+        "rpcs": [
+          "https://mainnet.base.org",
+          "https://base.drpc.org"
+        ]
+      },
+      {
+        "chain": "etherlink",
+        "class": "SAFO-EUR",
+        "kind": "evm",
+        "address": "0x35dfec1813c43d82e6b87c682f560bbb8ea0c121",
+        "rpcs": [
+          "https://node.mainnet.etherlink.com",
+          "https://rpc.ankr.com/etherlink_mainnet"
+        ]
+      },
+      {
+        "chain": "stellar",
+        "class": "SAFO-EUR",
+        "kind": "soroban",
+        "address": "CBOOCGZSVRSZFRE4U2NWR2B4RXYVJWRCBTGOUD2JPI2TDJPWMTJX7FZP",
+        "rpcs": [
+          "https://soroban-rpc.mainnet.stellar.gateway.fm",
+          "https://rpc.lightsail.network"
+        ]
+      },
+      {
+        "chain": "ethereum",
+        "class": "SAFO-USD",
+        "kind": "evm",
+        "address": "0xcbade7d9bdee88411cb6cbcbb29952b742036992",
+        "rpcs": [
+          "https://ethereum-rpc.publicnode.com",
+          "https://eth.drpc.org"
+        ]
+      },
+      {
+        "chain": "polygon",
+        "class": "SAFO-USD",
+        "kind": "evm",
+        "address": "0x6f64f47f95cf656f21b40e14798f6b49f80b3dc5",
+        "rpcs": [
+          "https://polygon-bor-rpc.publicnode.com",
+          "https://polygon.drpc.org"
+        ]
+      },
+      {
+        "chain": "arbitrum",
+        "class": "SAFO-USD",
+        "kind": "evm",
+        "address": "0x0c709396739b9cfb72bcea6ac691ce0ddf66479c",
+        "rpcs": [
+          "https://arb1.arbitrum.io/rpc",
+          "https://arb-pokt.nodies.app"
+        ]
+      },
+      {
+        "chain": "starknet",
+        "class": "SAFO-USD",
+        "kind": "starknet",
+        "address": "0x035bdc17f7a7d09c45d31ab476a576d4f7aad916676b2948fe172c3bcb33725a",
+        "rpcs": [
+          "https://starknet-rpc.publicnode.com",
+          "https://api.zan.top/public/starknet-mainnet"
+        ]
+      },
+      {
+        "chain": "base",
+        "class": "SAFO-USD",
+        "kind": "evm",
+        "address": "0x0bb754d8940e283d9ff6855ab5dafbc14165c059",
+        "rpcs": [
+          "https://mainnet.base.org",
+          "https://base.drpc.org"
+        ]
+      },
+      {
+        "chain": "etherlink",
+        "class": "SAFO-USD",
+        "kind": "evm",
+        "address": "0x5677a4dc7484762ffccee13cba20b5c979def446",
+        "rpcs": [
+          "https://node.mainnet.etherlink.com",
+          "https://rpc.ankr.com/etherlink_mainnet"
+        ]
+      },
+      {
+        "chain": "stellar",
+        "class": "SAFO-USD",
+        "kind": "soroban",
+        "address": "CDGSC6BA4TCAOVSFQCUEHDMOIIHYYVNYBT6YEARS4MX3ITAHUINVGQHX",
+        "rpcs": [
+          "https://soroban-rpc.mainnet.stellar.gateway.fm",
+          "https://rpc.lightsail.network"
+        ]
+      },
+      {
+        "chain": "ethereum",
+        "class": "SAFO-GBP",
+        "kind": "evm",
+        "address": "0xc273986a91e4bfc543610a5cb5860b7cfefb6cc0",
+        "rpcs": [
+          "https://ethereum-rpc.publicnode.com",
+          "https://eth.drpc.org"
+        ]
+      },
+      {
+        "chain": "polygon",
+        "class": "SAFO-GBP",
+        "kind": "evm",
+        "address": "0x4fe515c67eeeadb3282780325f09bb7c244fe774",
+        "rpcs": [
+          "https://polygon-bor-rpc.publicnode.com",
+          "https://polygon.drpc.org"
+        ]
+      },
+      {
+        "chain": "arbitrum",
+        "class": "SAFO-GBP",
+        "kind": "evm",
+        "address": "0xbe023308ac2ef7e1c3799f4e6a3003ee6d342635",
+        "rpcs": [
+          "https://arb1.arbitrum.io/rpc",
+          "https://arb-pokt.nodies.app"
+        ]
+      },
+      {
+        "chain": "starknet",
+        "class": "SAFO-GBP",
+        "kind": "starknet",
+        "address": "0x06e8a99926ff6d56f4cb93c37b63286d736cd1f81740d53f88b4875b4cbe7f49",
+        "rpcs": [
+          "https://starknet-rpc.publicnode.com",
+          "https://api.zan.top/public/starknet-mainnet"
+        ]
+      },
+      {
+        "chain": "base",
+        "class": "SAFO-GBP",
+        "kind": "evm",
+        "address": "0x2f6c0e5e06b43512706a9cdf66cd21f723fe0ec3",
+        "rpcs": [
+          "https://mainnet.base.org",
+          "https://base.drpc.org"
+        ]
+      },
+      {
+        "chain": "etherlink",
+        "class": "SAFO-GBP",
+        "kind": "evm",
+        "address": "0xfe20ebe3881491b2e158b9d10cb95bcfa652262d",
+        "rpcs": [
+          "https://node.mainnet.etherlink.com",
+          "https://rpc.ankr.com/etherlink_mainnet"
+        ]
+      },
+      {
+        "chain": "stellar",
+        "class": "SAFO-GBP",
+        "kind": "soroban",
+        "address": "CAGYRRKPFSWKM6SJOE4QAAVYMOSHMDS5WOQ4T5A2E6XNCU7LZZKUNQKP",
+        "rpcs": [
+          "https://soroban-rpc.mainnet.stellar.gateway.fm",
+          "https://rpc.lightsail.network"
+        ]
+      },
+      {
+        "chain": "ethereum",
+        "class": "SAFO-CHF",
+        "kind": "evm",
+        "address": "0x18b5c15e5196a38a162b1787875295b76e4313fb",
+        "rpcs": [
+          "https://ethereum-rpc.publicnode.com",
+          "https://eth.drpc.org"
+        ]
+      },
+      {
+        "chain": "polygon",
+        "class": "SAFO-CHF",
+        "kind": "evm",
+        "address": "0x9de2b2dcdcf43540e47143f28484b6d15118f089",
+        "rpcs": [
+          "https://polygon-bor-rpc.publicnode.com",
+          "https://polygon.drpc.org"
+        ]
+      },
+      {
+        "chain": "arbitrum",
+        "class": "SAFO-CHF",
+        "kind": "evm",
+        "address": "0x97e7962bcd091e7ecfb583fc96289b1e1553ac6e",
+        "rpcs": [
+          "https://arb1.arbitrum.io/rpc",
+          "https://arb-pokt.nodies.app"
+        ]
+      },
+      {
+        "chain": "starknet",
+        "class": "SAFO-CHF",
+        "kind": "starknet",
+        "address": "0x06723dcb428eddb160c5adfc2d0a5e5adc184bf6a7298780c3cbf3fa764f709b",
+        "rpcs": [
+          "https://starknet-rpc.publicnode.com",
+          "https://api.zan.top/public/starknet-mainnet"
+        ]
+      },
+      {
+        "chain": "base",
+        "class": "SAFO-CHF",
+        "kind": "evm",
+        "address": "0xd9aa2300e126869182dfb6ecf54984e4c687f36b",
+        "rpcs": [
+          "https://mainnet.base.org",
+          "https://base.drpc.org"
+        ]
+      },
+      {
+        "chain": "etherlink",
+        "class": "SAFO-CHF",
+        "kind": "evm",
+        "address": "0xef53e7d17822b641c6481837238a64a688709301",
+        "rpcs": [
+          "https://node.mainnet.etherlink.com",
+          "https://rpc.ankr.com/etherlink_mainnet"
+        ]
+      },
+      {
+        "chain": "stellar",
+        "class": "SAFO-CHF",
+        "kind": "soroban",
+        "address": "CAJD2IBSP7VO2VYJQUYJSOGPJINTUYV7MQITINXVPTIH3CCLCUENNMW4",
+        "rpcs": [
+          "https://soroban-rpc.mainnet.stellar.gateway.fm",
+          "https://rpc.lightsail.network"
+        ]
+      },
+      {
+        "chain": "arbitrum",
+        "class": "SAFO-EUR-D",
+        "kind": "evm",
+        "address": "0x72f9e2dfa5eed8a6f1bf4fe1edea896849ff1e9a",
+        "rpcs": [
+          "https://arb1.arbitrum.io/rpc",
+          "https://arb-pokt.nodies.app"
+        ]
+      },
+      {
+        "chain": "arbitrum",
+        "class": "SAFO-USD-D",
+        "kind": "evm",
+        "address": "0xd7d3e185ff6fb01e984a5379d8e4af616c4aa31e",
+        "rpcs": [
+          "https://arb1.arbitrum.io/rpc",
+          "https://arb-pokt.nodies.app"
+        ]
+      }
+    ],
+    "issuer": "Spiko",
+    "class_currency": {
+      "SAFO-EUR": "EUR",
+      "SAFO-EUR-D": "EUR",
+      "SAFO-USD": "USD",
+      "SAFO-USD-D": "USD",
+      "SAFO-GBP": "GBP",
+      "SAFO-CHF": "CHF"
+    }
   }
 }
