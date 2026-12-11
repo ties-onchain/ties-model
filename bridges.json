@@ -1,5 +1,5 @@
 {
- "taken": "2026-12-10T21:48Z",
+ "taken": "2026-12-11T21:48Z",
  "funds": {
   "BUIDL": {
    "checked": [
@@ -9,9 +9,23 @@
    "skipped": [],
    "flags": [
     {
+     "chain": "ethereum",
+     "holder": "0x2E187b8AF634aADa639789E1bF3B5b402d1Ac4A8",
+     "balance": "441996314.230000",
+     "name": "",
+     "matches": [
+      "aptos",
+      "solana",
+      "tempo"
+     ],
+     "exact": false,
+     "gap": "945313.730000",
+     "why": "balance equals supply on aptos, solana, tempo"
+    },
+    {
      "chain": "solana",
      "holder": "8BJHEhSWJug1Tb6atcyLjZcCNcoX6Gfzo48CXAmU6ZSj",
-     "balance": "116276562.43",
+     "balance": "116289210.18",
      "name": "",
      "matches": [
       "aptos",
@@ -20,20 +34,20 @@
       "tempo"
      ],
      "exact": false,
-     "gap": "103808.050000",
+     "gap": "104142.160000",
      "why": "balance equals supply on aptos, arbitrum, optimism, tempo"
     },
     {
      "chain": "solana",
      "holder": "HPgg3ymM5MuTK7DaL9SjqQhDvwouRkYaPzD2xTrR37k4",
-     "balance": "39384511.17",
+     "balance": "39388795.14",
      "name": "",
      "matches": [
       "arbitrum",
       "optimism"
      ],
      "exact": false,
-     "gap": "65632.870000",
+     "gap": "65962.990000",
      "why": "balance equals supply on arbitrum, optimism"
     }
    ],
@@ -60,13 +74,13 @@
     {
      "chain": "stellar",
      "holder": "GC73KHPZ7MV6DP2VFJKOZAXZ4VVYAJOXY52WTFTHAHADUOXWTFY5KUP6",
-     "balance": "14847690.5299552",
+     "balance": "14849317.7477511",
      "name": "",
      "matches": [
       "aptos"
      ],
      "exact": false,
-     "gap": "17472.982955056",
+     "gap": "17474.897889110",
      "why": "balance equals supply on aptos"
     }
    ],
@@ -82,10 +96,10 @@
    ]
   },
   "EUTBL": {
-   "checked": [
-    "ethereum"
+   "checked": [],
+   "skipped": [
+    "ethereum: HTTP Error 500: Internal Server Error"
    ],
-   "skipped": [],
    "flags": [],
    "chains": [
     "arbitrum",
@@ -99,10 +113,10 @@
   },
   "USDY": {
    "checked": [
-    "ethereum",
     "stellar"
    ],
    "skipped": [
+    "ethereum: HTTP Error 500: Internal Server Error",
     "solana: no Solana provider answered"
    ],
    "flags": [],
@@ -154,7 +168,7 @@
     {
      "chain": "ethereum",
      "holder": "0xb35137fEb301c04A34b3356956dDa567c3C194f6",
-     "balance": "12694981.677374",
+     "balance": "7120805.183274",
      "name": "PoolEscrow",
      "matches": [],
      "exact": false,
