@@ -1,5 +1,5 @@
 {
- "taken": "2026-12-11T21:48Z",
+ "taken": "2026-12-12T21:48Z",
  "funds": {
   "BUIDL": {
    "checked": [
@@ -74,13 +74,13 @@
     {
      "chain": "stellar",
      "holder": "GC73KHPZ7MV6DP2VFJKOZAXZ4VVYAJOXY52WTFTHAHADUOXWTFY5KUP6",
-     "balance": "14849317.7477511",
+     "balance": "14850971.1886112",
      "name": "",
      "matches": [
       "aptos"
      ],
      "exact": false,
-     "gap": "17474.897889110",
+     "gap": "17476.843682892",
      "why": "balance equals supply on aptos"
     }
    ],
@@ -96,10 +96,10 @@
    ]
   },
   "EUTBL": {
-   "checked": [],
-   "skipped": [
-    "ethereum: HTTP Error 500: Internal Server Error"
+   "checked": [
+    "ethereum"
    ],
+   "skipped": [],
    "flags": [],
    "chains": [
     "arbitrum",
@@ -113,10 +113,10 @@
   },
   "USDY": {
    "checked": [
+    "ethereum",
     "stellar"
    ],
    "skipped": [
-    "ethereum: HTTP Error 500: Internal Server Error",
     "solana: no Solana provider answered"
    ],
    "flags": [],

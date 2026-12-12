@@ -464,8 +464,7 @@
         "rpcs": [
           "https://horizon.stellar.org",
           "https://horizon.stellar.lobstr.co"
-        ],
-        "rwa_address": "usdy-gajmpx5nbog6tqfpqgrabjeeb2ye7rfrlukjdzazgad5gfx4j7tadaz6-1"
+        ]
       },
       {
         "chain": "bsc",
@@ -838,8 +837,7 @@
         "rpcs": [
           "https://horizon.stellar.org",
           "https://horizon.stellar.lobstr.co"
-        ],
-        "rwa_address": "gbenji-gd5j73ekk5iyl5xs3fbthhx7cziyrp7qxdl57xfwgc2wvywt326obxrp-2"
+        ]
       },
       {
         "chain": "stellar",
