@@ -1,5 +1,5 @@
 {
- "taken": "2026-12-12T21:48Z",
+ "taken": "2026-12-13T21:48Z",
  "funds": {
   "BUIDL": {
    "checked": [
@@ -74,13 +74,13 @@
     {
      "chain": "stellar",
      "holder": "GC73KHPZ7MV6DP2VFJKOZAXZ4VVYAJOXY52WTFTHAHADUOXWTFY5KUP6",
-     "balance": "14850971.1886112",
+     "balance": "14852624.8135785",
      "name": "",
      "matches": [
       "aptos"
      ],
      "exact": false,
-     "gap": "17476.843682892",
+     "gap": "17478.789693309",
      "why": "balance equals supply on aptos"
     }
    ],
@@ -114,11 +114,10 @@
   "USDY": {
    "checked": [
     "ethereum",
+    "solana",
     "stellar"
    ],
-   "skipped": [
-    "solana: no Solana provider answered"
-   ],
+   "skipped": [],
    "flags": [],
    "chains": [
     "aptos",

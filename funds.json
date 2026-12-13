@@ -256,12 +256,7 @@
           "https://eth.drpc.org"
         ],
         "events": {
-          "rpcs": [
-            "https://rpc.mevblocker.io",
-            "https://eth.blockscout.com/api/eth-rpc",
-            "https://rpc.flashbots.net"
-          ],
-          "span": 10000
+          "etherscan": 1
         }
       },
       {
