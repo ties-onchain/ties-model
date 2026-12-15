@@ -1,5 +1,5 @@
 {
- "taken": "2026-12-14T22:06Z",
+ "taken": "2026-12-15T22:05Z",
  "funds": {
   "BUIDL": {
    "checked": [
@@ -11,7 +11,7 @@
     {
      "chain": "ethereum",
      "holder": "0x2E187b8AF634aADa639789E1bF3B5b402d1Ac4A8",
-     "balance": "442140820.510000",
+     "balance": "442189183.640000",
      "name": "",
      "matches": [
       "aptos",
@@ -19,13 +19,27 @@
       "tempo"
      ],
      "exact": false,
-     "gap": "944538.970000",
+     "gap": "446446.890000",
      "why": "balance equals supply on aptos, solana, tempo"
+    },
+    {
+     "chain": "ethereum",
+     "holder": "0x491EDFB0B8b608044e227225C715981a30F3A44E",
+     "balance": "349924876.550000",
+     "name": "ALMProxy",
+     "matches": [
+      "arbitrum",
+      "avalanche",
+      "tempo"
+     ],
+     "exact": false,
+     "gap": "613897.760000",
+     "why": "balance equals supply on arbitrum, avalanche, tempo"
     },
     {
      "chain": "solana",
      "holder": "8BJHEhSWJug1Tb6atcyLjZcCNcoX6Gfzo48CXAmU6ZSj",
-     "balance": "116326945.11",
+     "balance": "116339574.49",
      "name": "",
      "matches": [
       "aptos",
@@ -34,20 +48,20 @@
       "tempo"
      ],
      "exact": false,
-     "gap": "105144.580000",
+     "gap": "105478.940000",
      "why": "balance equals supply on aptos, arbitrum, optimism, tempo"
     },
     {
      "chain": "solana",
      "holder": "HPgg3ymM5MuTK7DaL9SjqQhDvwouRkYaPzD2xTrR37k4",
-     "balance": "39401576.49",
+     "balance": "39405854.24",
      "name": "",
      "matches": [
       "arbitrum",
       "optimism"
      ],
      "exact": false,
-     "gap": "66953.490000",
+     "gap": "67283.870000",
      "why": "balance equals supply on arbitrum, optimism"
     }
    ],
@@ -74,13 +88,13 @@
     {
      "chain": "stellar",
      "holder": "GC73KHPZ7MV6DP2VFJKOZAXZ4VVYAJOXY52WTFTHAHADUOXWTFY5KUP6",
-     "balance": "14854278.6226736",
+     "balance": "14855932.6763068",
      "name": "",
      "matches": [
       "aptos"
      ],
      "exact": false,
-     "gap": "17480.735920486",
+     "gap": "17482.682435400",
      "why": "balance equals supply on aptos"
     }
    ],
@@ -114,11 +128,10 @@
   "USDY": {
    "checked": [
     "ethereum",
+    "solana",
     "stellar"
    ],
-   "skipped": [
-    "solana: no Solana provider answered"
-   ],
+   "skipped": [],
    "flags": [],
    "chains": [
     "aptos",
