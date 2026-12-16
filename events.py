@@ -91,10 +91,20 @@ def fetch(horizon, issuer, start, end, get=http_json, sleep=time.sleep):
 
 
 def providers(urls, rpc=jsonrpc, sleep=time.sleep):
-    """call(method, params) that moves to the next RPC on every failure: free log providers fail one at a time."""
+    """call(method, params) that moves to the next RPC on every failure: free log providers fail one at a time.
+    It stays on the one that answered: going back to a dead first node on every call cost 15 s each, 20 minutes a day of logs."""
+    turn = itertools.cycle(urls)
+    url = next(turn)
+
     def call(method, params):
-        turn = itertools.cycle(urls)
-        return retry(lambda: rpc(next(turn), method, params), sleep)
+        def once():
+            nonlocal url
+            try:
+                return rpc(url, method, params)
+            except Exception:
+                url = next(turn)
+                raise
+        return retry(once, sleep)
     return call
 
 

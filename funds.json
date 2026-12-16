@@ -59,9 +59,10 @@
         ],
         "events": {
           "rpcs": [
-            "https://avalanche-c-chain-rpc.publicnode.com"
+            "https://avalanche-c-chain-rpc.publicnode.com",
+            "https://gateway.tenderly.co/public/avalanche"
           ],
-          "span": 50000,
+          "span": 20000,
           "one_query": true,
           "labels": false
         }
@@ -82,8 +83,8 @@
           "span": 10000,
           "one_query": true,
           "labels": false,
-          "max_age_days": 2,
-          "note": "bsc.publicnode.com keeps about 2 days of logs and returns [] (no error) for older ranges, measured 2026-11-20; official dataseeds refuse eth_getLogs; Etherscan v2 free tier excludes BNB Chain; 2026-12-09: bsc.publicnode.com now refuses ranges over 10,000 blocks (failed every morning since at least 5 Dec), span cut to 10000",
+          "max_age_days": 1,
+          "note": "bsc.publicnode.com keeps about 2 days of logs and returns [] (no error) for older ranges, measured 2026-11-20; official dataseeds refuse eth_getLogs; Etherscan v2 free tier excludes BNB Chain; 2026-12-09: bsc.publicnode.com now refuses ranges over 10,000 blocks (failed every morning since at least 5 Dec), span cut to 10000; 2026-12-16: it now keeps about 26 hours, so max_age_days cut to 1. Still the only log node: 51 public URLs tested, none both keeps a day of logs without a key and answers reliably (bsc.api.pocket.network holds months but sometimes answers [] for logs it pruned, and failed 6 of 7 full days when read alone)",
           "lost_days": {
             "2026-11-16": "archived as empty by a node that had pruned its logs (supply moved, events 0); no free BNB Chain log source keeps that day (checked 2026-11-20)",
             "2026-11-17": "archived as empty by a node that had pruned its logs (supply moved, events 0); no free BNB Chain log source keeps that day (checked 2026-11-20)",
@@ -127,9 +128,10 @@
         ],
         "events": {
           "rpcs": [
-            "https://mainnet.optimism.io"
+            "https://mainnet.optimism.io",
+            "https://gateway.tenderly.co/public/optimism"
           ],
-          "span": 10000,
+          "span": 9000,
           "one_query": true,
           "labels": false
         }
@@ -172,7 +174,7 @@
         "kind": "evm",
         "address": "0x2893ef551b6dd69f661ac00f11d93e5dc5dc0e99",
         "rpcs": [
-          "https://polygon-bor-rpc.publicnode.com",
+          "https://polygon.publicnode.com",
           "https://polygon.drpc.org"
         ],
         "events": {
@@ -181,7 +183,8 @@
             "days": 8,
             "etherscan": null,
             "rpcs": [
-              "https://polygon-bor-rpc.publicnode.com"
+              "https://polygon.publicnode.com",
+              "https://gateway.tenderly.co/public/polygon"
             ],
             "span": 5000
           }
@@ -225,9 +228,10 @@
         ],
         "events": {
           "rpcs": [
-            "https://base-rpc.publicnode.com"
+            "https://base-rpc.publicnode.com",
+            "https://gateway.tenderly.co/public/base"
           ],
-          "span": 50000
+          "span": 10000
         }
       },
       {
@@ -241,9 +245,10 @@
         ],
         "events": {
           "rpcs": [
-            "https://arb1.arbitrum.io/rpc"
+            "https://arb1.arbitrum.io/rpc",
+            "https://gateway.tenderly.co/public/arbitrum"
           ],
-          "span": 500000
+          "span": 68000
         }
       },
       {
@@ -270,9 +275,10 @@
         ],
         "events": {
           "rpcs": [
-            "https://avalanche-c-chain-rpc.publicnode.com"
+            "https://avalanche-c-chain-rpc.publicnode.com",
+            "https://gateway.tenderly.co/public/avalanche"
           ],
-          "span": 50000
+          "span": 20000
         }
       },
       {
@@ -281,7 +287,7 @@
         "kind": "evm",
         "address": "0x408a634b8a8f0de729b48574a3a7ec3fe820b00a",
         "rpcs": [
-          "https://polygon-bor-rpc.publicnode.com",
+          "https://polygon.publicnode.com",
           "https://polygon.drpc.org"
         ],
         "events": {
@@ -290,7 +296,8 @@
             "days": 8,
             "etherscan": null,
             "rpcs": [
-              "https://polygon-bor-rpc.publicnode.com"
+              "https://polygon.publicnode.com",
+              "https://gateway.tenderly.co/public/polygon"
             ],
             "span": 5000
           }
@@ -386,7 +393,7 @@
         "kind": "evm",
         "address": "0xa0769f7a8fc65e47de93797b4e21c073c117fc80",
         "rpcs": [
-          "https://polygon-bor-rpc.publicnode.com",
+          "https://polygon.publicnode.com",
           "https://polygon.drpc.org"
         ]
       },
@@ -675,7 +682,7 @@
         "kind": "evm",
         "address": "0xbA11C5effA33c4D6F8f593CFA394241CfE925811",
         "rpcs": [
-          "https://polygon-bor-rpc.publicnode.com",
+          "https://polygon.publicnode.com",
           "https://polygon.drpc.org"
         ]
       },
@@ -944,7 +951,7 @@
         "kind": "evm",
         "address": "0xe4880249745eAc5F1eD9d8F7DF844792D560e750",
         "rpcs": [
-          "https://polygon-bor-rpc.publicnode.com",
+          "https://polygon.publicnode.com",
           "https://polygon.drpc.org"
         ]
       },
@@ -1014,7 +1021,7 @@
         "kind": "evm",
         "address": "0x75cB1BD539eE2cb22031603a7b437F1F7077B05e",
         "rpcs": [
-          "https://polygon-bor-rpc.publicnode.com",
+          "https://polygon.publicnode.com",
           "https://polygon.drpc.org"
         ]
       },
@@ -1102,7 +1109,7 @@
         "kind": "evm",
         "address": "0x970E2aDC2fdF53AEa6B5fa73ca6dc30eAFEDfe3D",
         "rpcs": [
-          "https://polygon-bor-rpc.publicnode.com",
+          "https://polygon.publicnode.com",
           "https://polygon.drpc.org"
         ]
       },
@@ -1172,7 +1179,7 @@
         "kind": "evm",
         "address": "0x7A16Df1C2Cd8B9EEb9ED9942c82C2e7c90Bb93Db",
         "rpcs": [
-          "https://polygon-bor-rpc.publicnode.com",
+          "https://polygon.publicnode.com",
           "https://polygon.drpc.org"
         ]
       },
@@ -1260,7 +1267,7 @@
         "kind": "evm",
         "address": "0x272ea767712cc4839f4a27ee35eb73116158c8a2",
         "rpcs": [
-          "https://polygon-bor-rpc.publicnode.com",
+          "https://polygon.publicnode.com",
           "https://polygon.drpc.org"
         ]
       },
@@ -1330,7 +1337,7 @@
         "kind": "evm",
         "address": "0x6f64f47f95cf656f21b40e14798f6b49f80b3dc5",
         "rpcs": [
-          "https://polygon-bor-rpc.publicnode.com",
+          "https://polygon.publicnode.com",
           "https://polygon.drpc.org"
         ]
       },
@@ -1400,7 +1407,7 @@
         "kind": "evm",
         "address": "0x4fe515c67eeeadb3282780325f09bb7c244fe774",
         "rpcs": [
-          "https://polygon-bor-rpc.publicnode.com",
+          "https://polygon.publicnode.com",
           "https://polygon.drpc.org"
         ]
       },
@@ -1470,7 +1477,7 @@
         "kind": "evm",
         "address": "0x9de2b2dcdcf43540e47143f28484b6d15118f089",
         "rpcs": [
-          "https://polygon-bor-rpc.publicnode.com",
+          "https://polygon.publicnode.com",
           "https://polygon.drpc.org"
         ]
       },

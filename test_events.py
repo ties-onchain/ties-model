@@ -1,10 +1,12 @@
 import gzip
 import json
 import os
+import ssl
 import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
+from urllib.error import URLError
 from urllib.parse import parse_qs, urlparse
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
@@ -682,6 +684,52 @@ class ProvidersTest(unittest.TestCase):
             return "0x1"
         self.assertEqual(events.providers(["down", "up"], rpc, sleep=lambda _s: None)("eth_blockNumber", []), "0x1")
         self.assertEqual(asked, ["down", "up"])
+
+    def test_polygon_capture_survives_a_node_that_refuses_tls(self):
+        """14 to 16 Dec 2026: the home DNS filter blocked the only Polygon log node, which shows up as a TLS alert."""
+        config = json.loads((events.HERE / "funds.json").read_text())
+        for fund in ("BENJI", "BUIDL"):
+            source = next(t for t in config[fund]["tokens"] if t["chain"] == "polygon")["events"]["recent"]
+            healthy, _ = EvmTest().chain(logs=[("mint", EvmTest().log(100_010, 10**18, "0xm"))])
+            asked = set()
+
+            def rpc(url, method, params, down=source["rpcs"][0], healthy=healthy, asked=asked):
+                asked.add(url)
+                if url == down:
+                    raise URLError(ssl.SSLError(1, "[SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error"))
+                return healthy(url, method, params)
+            moves = events.fetch_evm("polygon", EvmTest.ADDR, source, "2026-10-01T00:00:00Z", "2026-10-01T01:00:00Z", rpc, sleep=lambda _s: None)
+            self.assertEqual([(m["side"], m["tx"]) for m in moves], [("mint", "0xm")])
+            self.assertEqual(asked, set(source["rpcs"][:2]))
+
+    def test_stays_on_the_node_that_answered(self):
+        """Starting from the dead first node on every call cost a 15 s back-off each time."""
+        asked = []
+
+        def rpc(url, _method, _params):
+            asked.append(url)
+            if url == "down":
+                raise RuntimeError("blocked")
+            return "0x1"
+        call = events.providers(["down", "up"], rpc, sleep=lambda _s: None)
+        for _ in range(3):
+            call("eth_blockNumber", [])
+        self.assertEqual(asked, ["down", "up", "up", "up"])
+
+    def test_every_hardened_chain_has_a_second_log_node_at_a_span_it_accepts(self):
+        """16 Dec 2026: these chains had one log node each, so one DNS block would have stopped the capture. The spans are
+        the free limits measured that day; a wider one makes the second node refuse every query."""
+        limits = {"avalanche": 20000, "optimism": 9000, "base": 10000, "arbitrum": 68000}
+        found = set()
+        for fund, cfg in json.loads((events.HERE / "funds.json").read_text()).items():
+            for t in cfg["tokens"]:
+                source = t.get("events") or {}
+                if t["chain"] in limits and "span" in source:
+                    found.add(t["chain"])
+                    with self.subTest(f"{fund}/{t['chain']}"):
+                        self.assertGreaterEqual(len({urlparse(u).hostname for u in source["rpcs"]}), 2)
+                        self.assertLessEqual(source["span"], limits[t["chain"]])
+        self.assertEqual(found, set(limits))
 
     def test_raises_when_every_rpc_keeps_failing(self):
         def rpc(_url, _method, _params):
