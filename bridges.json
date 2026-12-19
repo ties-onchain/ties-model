@@ -1,5 +1,5 @@
 {
- "taken": "2026-12-18T21:48Z",
+ "taken": "2026-12-19T21:52Z",
  "funds": {
   "BUIDL": {
    "checked": [
@@ -77,14 +77,14 @@
     {
      "chain": "stellar",
      "holder": "GDB6N6R2UVW66UFQY2VK4F6SS4IXQVH272UP2ATMMH75Z7WKG7BPAPIN",
-     "balance": "21453062.1159537",
+     "balance": "21455472.9189240",
      "name": "",
      "matches": [
       "arbitrum",
       "solana"
      ],
      "exact": false,
-     "gap": "5857.871324865908176142",
+     "gap": "5858.529455621346107938",
      "why": "balance equals supply on arbitrum, solana"
     }
    ],
@@ -118,11 +118,10 @@
   "USDY": {
    "checked": [
     "ethereum",
+    "solana",
     "stellar"
    ],
-   "skipped": [
-    "solana: no Solana provider answered"
-   ],
+   "skipped": [],
    "flags": [],
    "chains": [
     "aptos",
@@ -267,7 +266,9 @@
    "checked": [
     "ethereum"
    ],
-   "skipped": [],
+   "skipped": [
+    "ethereum: HTTP Error 500: Internal Server Error"
+   ],
    "flags": [],
    "chains": [
     "arbitrum",
