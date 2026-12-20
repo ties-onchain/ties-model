@@ -78,13 +78,13 @@
         ],
         "events": {
           "rpcs": [
-            "https://bsc.publicnode.com"
+            "https://bsc-mainnet.nodereal.io/v1/64a9df0874fb4a93b9d0a3849de012d3"
           ],
           "span": 10000,
           "one_query": true,
           "labels": false,
           "max_age_days": 1,
-          "note": "bsc.publicnode.com keeps about 2 days of logs and returns [] (no error) for older ranges, measured 2026-11-20; official dataseeds refuse eth_getLogs; Etherscan v2 free tier excludes BNB Chain; 2026-12-09: bsc.publicnode.com now refuses ranges over 10,000 blocks (failed every morning since at least 5 Dec), span cut to 10000; 2026-12-16: it now keeps about 26 hours, so max_age_days cut to 1. Still the only log node: 51 public URLs tested, none both keeps a day of logs without a key and answers reliably (bsc.api.pocket.network holds months but sometimes answers [] for logs it pruned, and failed 6 of 7 full days when read alone)",
+          "note": "2026-12-20: switched from bsc.publicnode.com (now returns HTTP 403 requiring a paid Allnodes token for eth_getLogs) to NodeReal public BSC RPC (verified 8/8 HTTP 200 on 10k block eth_getLogs returning BUIDL transfer logs). Official dataseeds refuse eth_getLogs (-32005 limit exceeded); Etherscan v2 free tier excludes BNB Chain.",
           "lost_days": {
             "2026-11-16": "archived as empty by a node that had pruned its logs (supply moved, events 0); no free BNB Chain log source keeps that day (checked 2026-11-20)",
             "2026-11-17": "archived as empty by a node that had pruned its logs (supply moved, events 0); no free BNB Chain log source keeps that day (checked 2026-11-20)",

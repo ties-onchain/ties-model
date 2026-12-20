@@ -1,30 +1,15 @@
 {
- "taken": "2026-12-19T21:52Z",
+ "taken": "2026-12-20T21:48Z",
  "funds": {
   "BUIDL": {
    "checked": [
-    "ethereum",
     "solana"
    ],
-   "skipped": [],
+   "skipped": [
+    "ethereum: HTTP Error 403: Forbidden",
+    "ethereum: HTTP Error 403: Forbidden"
+   ],
    "flags": [
-    {
-     "chain": "ethereum",
-     "holder": "0x491EDFB0B8b608044e227225C715981a30F3A44E",
-     "balance": "400011415.530000",
-     "name": "ALMProxy",
-     "matches": [
-      "aptos",
-      "arbitrum",
-      "bsc",
-      "optimism",
-      "polygon",
-      "tempo"
-     ],
-     "exact": false,
-     "gap": "120142.585000",
-     "why": "balance equals supply on aptos, arbitrum, bsc, optimism, polygon, tempo"
-    },
     {
      "chain": "solana",
      "holder": "8BJHEhSWJug1Tb6atcyLjZcCNcoX6Gfzo48CXAmU6ZSj",
@@ -68,23 +53,24 @@
   },
   "BENJI": {
    "checked": [
-    "ethereum",
     "solana",
     "stellar"
    ],
-   "skipped": [],
+   "skipped": [
+    "ethereum: HTTP Error 403: Forbidden"
+   ],
    "flags": [
     {
      "chain": "stellar",
      "holder": "GDB6N6R2UVW66UFQY2VK4F6SS4IXQVH272UP2ATMMH75Z7WKG7BPAPIN",
-     "balance": "21455472.9189240",
+     "balance": "21457883.9928100",
      "name": "",
      "matches": [
       "arbitrum",
       "solana"
      ],
      "exact": false,
-     "gap": "5858.529455621346107938",
+     "gap": "5859.187660334846042359",
      "why": "balance equals supply on arbitrum, solana"
     }
    ],
@@ -100,10 +86,10 @@
    ]
   },
   "EUTBL": {
-   "checked": [
-    "ethereum"
+   "checked": [],
+   "skipped": [
+    "ethereum: HTTP Error 403: Forbidden"
    ],
-   "skipped": [],
    "flags": [],
    "chains": [
     "arbitrum",
@@ -117,11 +103,12 @@
   },
   "USDY": {
    "checked": [
-    "ethereum",
     "solana",
     "stellar"
    ],
-   "skipped": [],
+   "skipped": [
+    "ethereum: HTTP Error 403: Forbidden"
+   ],
    "flags": [],
    "chains": [
     "aptos",
@@ -139,10 +126,11 @@
   },
   "USYC": {
    "checked": [
-    "ethereum",
     "solana"
    ],
-   "skipped": [],
+   "skipped": [
+    "ethereum: HTTP Error 403: Forbidden"
+   ],
    "flags": [],
    "chains": [
     "bsc",
@@ -152,10 +140,11 @@
   },
   "OUSG": {
    "checked": [
-    "ethereum",
     "solana"
    ],
-   "skipped": [],
+   "skipped": [
+    "ethereum: HTTP Error 403: Forbidden"
+   ],
    "flags": [],
    "chains": [
     "ethereum",
@@ -163,34 +152,11 @@
    ]
   },
   "JTRSY": {
-   "checked": [
-    "ethereum"
+   "checked": [],
+   "skipped": [
+    "ethereum: HTTP Error 403: Forbidden"
    ],
-   "skipped": [],
-   "flags": [
-    {
-     "chain": "ethereum",
-     "holder": "0xb35137fEb301c04A34b3356956dDa567c3C194f6",
-     "balance": "7118943.028865",
-     "name": "PoolEscrow",
-     "matches": [],
-     "exact": false,
-     "gap": null,
-     "why": "named PoolEscrow"
-    },
-    {
-     "chain": "ethereum",
-     "holder": "0x528d8682856e201f014Eb63EeE519d489dfaF25d",
-     "balance": "4547091.586898",
-     "name": "",
-     "matches": [
-      "stellar"
-     ],
-     "exact": true,
-     "gap": "0.000001000000000000",
-     "why": "balance equals supply on stellar"
-    }
-   ],
+   "flags": [],
    "chains": [
     "avalanche",
     "base",
@@ -234,24 +200,12 @@
    ]
   },
   "USTBL": {
-   "checked": [
-    "ethereum"
+   "checked": [],
+   "skipped": [
+    "ethereum: HTTP Error 403: Forbidden",
+    "ethereum: HTTP Error 403: Forbidden"
    ],
-   "skipped": [],
-   "flags": [
-    {
-     "chain": "ethereum",
-     "holder": "0xdd82875f0840AAD58a455A70B88eEd9F59ceC7c7",
-     "balance": "33040786.62084",
-     "name": "GnosisSafeProxy",
-     "matches": [
-      "stellar"
-     ],
-     "exact": false,
-     "gap": "52700.33461",
-     "why": "balance equals supply on stellar"
-    }
-   ],
+   "flags": [],
    "chains": [
     "arbitrum",
     "base",
@@ -263,11 +217,10 @@
    ]
   },
   "UKTBL": {
-   "checked": [
-    "ethereum"
-   ],
+   "checked": [],
    "skipped": [
-    "ethereum: HTTP Error 500: Internal Server Error"
+    "ethereum: HTTP Error 403: Forbidden",
+    "ethereum: HTTP Error 403: Forbidden"
    ],
    "flags": [],
    "chains": [
@@ -280,10 +233,13 @@
    ]
   },
   "SAFO": {
-   "checked": [
-    "ethereum"
+   "checked": [],
+   "skipped": [
+    "ethereum: HTTP Error 403: Forbidden",
+    "ethereum: HTTP Error 403: Forbidden",
+    "ethereum: HTTP Error 403: Forbidden",
+    "ethereum: HTTP Error 403: Forbidden"
    ],
-   "skipped": [],
    "flags": [],
    "chains": [
     "arbitrum",
