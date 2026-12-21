@@ -1,5 +1,5 @@
 {
- "taken": "2026-12-20T21:48Z",
+ "taken": "2026-12-21T21:49Z",
  "funds": {
   "BUIDL": {
    "checked": [
@@ -12,30 +12,15 @@
    "flags": [
     {
      "chain": "solana",
-     "holder": "8BJHEhSWJug1Tb6atcyLjZcCNcoX6Gfzo48CXAmU6ZSj",
-     "balance": "116377708.96",
-     "name": "",
-     "matches": [
-      "aptos",
-      "arbitrum",
-      "optimism",
-      "tempo"
-     ],
-     "exact": false,
-     "gap": "106482.800000",
-     "why": "balance equals supply on aptos, arbitrum, optimism, tempo"
-    },
-    {
-     "chain": "solana",
      "holder": "HPgg3ymM5MuTK7DaL9SjqQhDvwouRkYaPzD2xTrR37k4",
-     "balance": "39418770.93",
+     "balance": "39431660.76",
      "name": "",
      "matches": [
       "arbitrum",
       "optimism"
      ],
      "exact": false,
-     "gap": "68275.610000",
+     "gap": "69267.640000",
      "why": "balance equals supply on arbitrum, optimism"
     }
    ],
@@ -63,14 +48,14 @@
     {
      "chain": "stellar",
      "holder": "GDB6N6R2UVW66UFQY2VK4F6SS4IXQVH272UP2ATMMH75Z7WKG7BPAPIN",
-     "balance": "21457883.9928100",
+     "balance": "21460295.3376421",
      "name": "",
      "matches": [
       "arbitrum",
       "solana"
      ],
      "exact": false,
-     "gap": "5859.187660334846042359",
+     "gap": "5859.845938970983388899",
      "why": "balance equals supply on arbitrum, solana"
     }
    ],
@@ -103,11 +88,11 @@
   },
   "USDY": {
    "checked": [
-    "solana",
     "stellar"
    ],
    "skipped": [
-    "ethereum: HTTP Error 403: Forbidden"
+    "ethereum: HTTP Error 403: Forbidden",
+    "solana: no Solana provider answered"
    ],
    "flags": [],
    "chains": [
