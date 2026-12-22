@@ -1,5 +1,5 @@
 {
- "taken": "2026-12-21T21:49Z",
+ "taken": "2026-12-22T21:48Z",
  "funds": {
   "BUIDL": {
    "checked": [
@@ -13,14 +13,14 @@
     {
      "chain": "solana",
      "holder": "HPgg3ymM5MuTK7DaL9SjqQhDvwouRkYaPzD2xTrR37k4",
-     "balance": "39431660.76",
+     "balance": "39435959.24",
      "name": "",
      "matches": [
       "arbitrum",
       "optimism"
      ],
      "exact": false,
-     "gap": "69267.640000",
+     "gap": "69598.680000",
      "why": "balance equals supply on arbitrum, optimism"
     }
    ],
@@ -44,21 +44,7 @@
    "skipped": [
     "ethereum: HTTP Error 403: Forbidden"
    ],
-   "flags": [
-    {
-     "chain": "stellar",
-     "holder": "GDB6N6R2UVW66UFQY2VK4F6SS4IXQVH272UP2ATMMH75Z7WKG7BPAPIN",
-     "balance": "21460295.3376421",
-     "name": "",
-     "matches": [
-      "arbitrum",
-      "solana"
-     ],
-     "exact": false,
-     "gap": "5859.845938970983388899",
-     "why": "balance equals supply on arbitrum, solana"
-    }
-   ],
+   "flags": [],
    "chains": [
     "aptos",
     "arbitrum",
@@ -88,11 +74,11 @@
   },
   "USDY": {
    "checked": [
+    "solana",
     "stellar"
    ],
    "skipped": [
-    "ethereum: HTTP Error 403: Forbidden",
-    "solana: no Solana provider answered"
+    "ethereum: HTTP Error 403: Forbidden"
    ],
    "flags": [],
    "chains": [
