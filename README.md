@@ -4,8 +4,6 @@ Reads tokenized funds straight from every chain they live on, and checks the res
 
 Live output, every night: https://tiesonchain.com
 
-The page reads more funds than this table, the list grows every week. These seven came first.
-
 | Fund | Chains | Official record |
 |---|---|---|
 | BlackRock BUIDL | Ethereum (BUIDL and BUIDL-I), Solana, Avalanche, BNB Chain, Aptos, Optimism, Tempo, Arbitrum, Polygon | none public (private fund) |

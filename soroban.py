@@ -60,8 +60,10 @@ def scmap(r):
 
 
 def key(v):
-    """Map keys as plain strings: a symbol stays itself, an enum variant like Vec[Symbol('TotalSupply')] becomes its name."""
-    return v[0] if isinstance(v, list) and len(v) == 1 else v
+    """Map keys as hashable plain values: a one-element vector becomes its name (TotalSupply), a longer one a tuple."""
+    if isinstance(v, list):
+        return key(v[0]) if len(v) == 1 else tuple(key(x) for x in v)
+    return v
 
 
 def scval(r):
@@ -135,6 +137,9 @@ def strkey(addr):
 
 def read_soroban(url, strkey, rpc):
     storage, ledger = read_instance(url, strkey, rpc)
-    meta = storage["METADATA"]
-    supply = Decimal(storage["TotalSupply"]).scaleb(-meta["decimals"])
-    return {"name": meta["name"], "supply": supply, "at": f"ledger {ledger}"}
+    if "METADATA" in storage:  # Spiko / Franklin layout
+        meta = storage["METADATA"]
+        name, decimals, total = meta["name"], meta["decimals"], storage["TotalSupply"]
+    else:  # State Street Galaxy SWEEP layout: TokenName / TokenDecimals / TokenTotalSupply
+        name, decimals, total = storage["TokenName"], storage["TokenDecimals"], storage["TokenTotalSupply"]
+    return {"name": name, "supply": Decimal(total).scaleb(-decimals), "at": f"ledger {ledger}"}

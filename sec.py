@@ -22,12 +22,13 @@ def sec_get(url, agent):
         return resp.read().decode()
 
 
-def filings(submissions, series_id=None):
-    """Latest N-MFP3 (amendments win) per report date, newest first: [(report_date, accession, primary_doc)]."""
+def filings(submissions, only=None):
+    """Latest N-MFP3 (amendments win) per report date, newest first: [(report_date, accession, primary_doc)].
+    `only`: the accession numbers of one fund, for a trust that files for many."""
     recent = submissions["filings"]["recent"]
     best = {}
     for i, form in enumerate(recent["form"]):
-        if not form.startswith("N-MFP3"):
+        if not form.startswith("N-MFP3") or (only is not None and recent["accessionNumber"][i] not in only):
             continue
         key = recent["reportDate"][i]
         if key not in best or recent["filingDate"][i] >= best[key][0]:
@@ -59,7 +60,14 @@ def update(fund, official, agent, keep=6, get=sec_get):
     cached = {e["report_date"]: e for e in json.loads(path.read_text())} if path.exists() else {}
     cik = official["cik"].lstrip("0")
     subs = json.loads(get(f"https://data.sec.gov/submissions/CIK{int(cik):010d}.json", agent))
-    for day, accession, doc in filings(subs)[:keep]:
+    only = None
+    if official.get("many_funds"):  # BlackRock Funds, JPMorgan Trust IV: one trust files for all its money funds
+        feed = get("https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&type=N-MFP3&output=atom&count=40"
+                   f"&CIK={official['series_id']}", agent)
+        only = set(re.findall(r"<accession-number>([^<]+)</accession-number>", feed))
+        if not only:
+            raise ValueError(f"sec: no N-MFP3 listed for series {official['series_id']}")
+    for day, accession, doc in filings(subs, only)[:keep]:
         url = f"https://www.sec.gov/Archives/edgar/data/{cik}/{accession.replace('-', '')}/{doc}"
         if day in cached and cached[day].get("source") == url:
             continue

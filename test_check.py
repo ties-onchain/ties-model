@@ -3,6 +3,7 @@ import tempfile
 import json
 import io
 import unittest
+import urllib.error
 from contextlib import redirect_stderr, redirect_stdout
 from decimal import Decimal
 from unittest import mock
@@ -258,3 +259,73 @@ class KeyedProviderTest(unittest.TestCase):
             with mock.patch.dict(check.os.environ, {}, clear=True):
                 check.http_json("https://solana-mainnet.gateway.tatum.io", {"a": 1})
         self.assertEqual([h.get("X-api-key") for h in seen], ["t-1", None, None])
+
+
+class EvmFinalizedFallbackTest(unittest.TestCase):
+    """Oasis Sapphire and Rootstock reject eth_getBlockByNumber("finalized"): read 100 blocks behind the latest head."""
+    def test_oasis_malformed_finalized_falls_back_to_latest_minus_100(self):
+        # sapphire.oasis.io, 23 Dec 2026: finalized -> {'code': -32000, 'message': 'malformed blocknumber'}, latest 0x1069905
+        def rpc(_url, method, params):
+            self.assertEqual(method, "eth_getBlockByNumber")
+            if params[0] == "finalized":
+                raise RuntimeError("eth_getBlockByNumber: {'code': -32000, 'message': 'malformed blocknumber'}")
+            return {"number": "0x1069905"}
+        with mock.patch.object(check, "jsonrpc", rpc):
+            self.assertEqual(check.evm_head("https://sapphire.oasis.io"), 0x1069905 - 100)
+
+    def test_rootstock_http_400_on_finalized_falls_back_to_latest_minus_100(self):
+        # public-node.rsk.co, 23 Dec 2026: HTTP 400 {'code': -32602, 'message': 'invalid blocknumber finalized'}, latest 0x9143a9
+        def rpc(url, method, params):
+            if params[0] == "finalized":
+                raise urllib.error.HTTPError(url, 400, "Bad Request", {}, None)
+            return {"number": "0x9143a9"}
+        with mock.patch.object(check, "jsonrpc", rpc):
+            self.assertEqual(check.evm_head("https://public-node.rsk.co"), 0x9143a9 - 100)
+
+    def test_both_nodes_are_pinned_to_the_lower_fallback_head(self):
+        heads = {"a.io": 0x1069905, "b.io": 0x1069906}
+        supply = 260923297418700200000  # 260.9232974187002 mTBILL at 18 decimals (Oasis Sapphire, 22 Dec 2026)
+
+        def word(n):
+            return n.to_bytes(32, "big").hex()
+
+        name = "Midas US Treasury Bill Token".encode().hex().ljust(64, "0")
+
+        def rpc(url, method, params):
+            if method == "eth_getBlockByNumber":
+                if params[0] == "finalized":
+                    raise RuntimeError("eth_getBlockByNumber: {'code': -32000, 'message': 'malformed blocknumber'}")
+                return {"number": hex(heads[url.split("/")[2]])}
+            self.assertEqual(params[1], hex(min(heads.values()) - 100))
+            data = params[0]["data"]
+            if data == check.NAME:
+                return "0x" + word(32) + word(len(name) // 2) + name
+            return "0x" + word(18 if data == check.DECIMALS else supply)
+
+        token = {"chain": "oasis", "class": "mTBILL", "kind": "evm", "address": "0xdd629e5241cbc5919847783e6c96b2de4754e438",
+                 "rpcs": ["https://a.io/rpc", "https://b.io/rpc"]}
+        with mock.patch.object(check, "jsonrpc", rpc):
+            row = check.check_token(token, ["Midas"], sleep=lambda _s: None)
+        self.assertEqual((row["status"], row["supply"]), ("ok", Decimal("260.9232974187002")))
+        self.assertTrue(row["same_height"])
+        self.assertEqual([r["at"] for r in row["reads"]], [f"block {min(heads.values()) - 100}"] * 2)
+
+
+class XrplScaleTest(unittest.TestCase):
+    def test_token_scale_divides_obligations_1000_units_per_tbill(self):
+        # gateway_balances on xrplcluster.com and s1.ripple.com, validated ledger 109175889: 9,890,971,837.514543 raw TBL
+        ledger = 109175889
+
+        def rpc(_url, method, params):
+            if method == "ledger":
+                return {"ledger_index": ledger}
+            if method == "gateway_balances":
+                return {"ledger_index": ledger, "obligations": {"TBL": "9890971837.514543"}}
+            return {"account_data": {"Domain": "6F70656E6564656E2E636F6D"}}  # openeden.com
+
+        token = {"chain": "xrpl", "class": "TBILL", "kind": "xrpl", "address": "TBL-rJNE2NNz83GJYtWVLwMvchDWEon3huWnFn",
+                 "rpcs": ["https://xrplcluster.com", "https://s1.ripple.com:51234"], "expect_name": ["TBL (openeden.com)"], "scale": 1000}
+        with mock.patch.object(check, "jsonrpc", rpc):
+            row = check.check_token(token, ["OpenEden T-Bills"], sleep=lambda _s: None)
+        self.assertEqual((row["status"], row["supply"], row["same_height"]), ("ok", Decimal("9890971.837514543"), True))
+        self.assertEqual(row["reads"][0]["name"], "TBL (openeden.com)")

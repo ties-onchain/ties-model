@@ -41,6 +41,19 @@ class SecTest(unittest.TestCase):
     def test_amendment_wins_and_raw_xml_path_is_used(self):
         self.assertEqual(sec.filings(SUBMISSIONS), [("2026-10-31", "a-oct", "primary_doc.xml"), ("2026-09-30", "a-sep-amend", "primary_doc.xml")])
 
+    def test_a_trust_with_many_funds_keeps_only_the_filings_of_this_one(self):
+        def get(url, _agent):
+            if "browse-edgar" in url:
+                self.assertIn("CIK=S000067043", url)
+                return "<accession-number>a-oct</accession-number>"
+            return json.dumps(SUBMISSIONS) if "submissions" in url else XML
+        official = {"cik": "0001786958", "series_id": "S000067043", "many_funds": True}
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(sec, "HERE", Path(tmp)), mock.patch.object(sec.time, "sleep"):
+            out = sec.update("X", official, "ua", get=get)
+            self.assertEqual([e["report_date"] for e in out], ["2026-10-31"])
+            with self.assertRaises(ValueError):  # an empty list is a fault to show, never "no filings"
+                sec.update("X", official, "ua", get=lambda u, a: json.dumps(SUBMISSIONS) if "submissions" in u else "")
+
     def test_update_fetches_only_new_report_dates(self):
         calls = []
 

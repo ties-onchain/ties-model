@@ -1,5 +1,5 @@
 {
- "taken": "2026-12-22T21:48Z",
+ "taken": "2026-12-23T22:02Z",
  "funds": {
   "BUIDL": {
    "checked": [
@@ -13,18 +13,19 @@
     {
      "chain": "solana",
      "holder": "HPgg3ymM5MuTK7DaL9SjqQhDvwouRkYaPzD2xTrR37k4",
-     "balance": "39435959.24",
+     "balance": "39440275.27",
      "name": "",
      "matches": [
       "arbitrum",
       "optimism"
      ],
      "exact": false,
-     "gap": "69598.680000",
+     "gap": "69929.690000",
      "why": "balance equals supply on arbitrum, optimism"
     }
    ],
    "chains": [
+    "adi",
     "aptos",
     "arbitrum",
     "avalanche",
@@ -57,7 +58,9 @@
    ]
   },
   "EUTBL": {
-   "checked": [],
+   "checked": [
+    "solana"
+   ],
    "skipped": [
     "ethereum: HTTP Error 403: Forbidden"
    ],
@@ -171,7 +174,9 @@
    ]
   },
   "USTBL": {
-   "checked": [],
+   "checked": [
+    "solana"
+   ],
    "skipped": [
     "ethereum: HTTP Error 403: Forbidden",
     "ethereum: HTTP Error 403: Forbidden"
@@ -188,7 +193,9 @@
    ]
   },
   "UKTBL": {
-   "checked": [],
+   "checked": [
+    "solana"
+   ],
    "skipped": [
     "ethereum: HTTP Error 403: Forbidden",
     "ethereum: HTTP Error 403: Forbidden"
@@ -204,7 +211,9 @@
    ]
   },
   "SAFO": {
-   "checked": [],
+   "checked": [
+    "solana"
+   ],
    "skipped": [
     "ethereum: HTTP Error 403: Forbidden",
     "ethereum: HTTP Error 403: Forbidden",
@@ -218,8 +227,190 @@
     "ethereum",
     "etherlink",
     "polygon",
+    "solana",
     "starknet",
     "stellar"
+   ]
+  },
+  "WTGXX": {
+   "checked": [
+    "solana",
+    "stellar"
+   ],
+   "skipped": [
+    "ethereum: HTTP Error 403: Forbidden"
+   ],
+   "flags": [],
+   "chains": [
+    "arbitrum",
+    "avalanche",
+    "base",
+    "ethereum",
+    "optimism",
+    "plume",
+    "solana",
+    "stellar"
+   ]
+  },
+  "USTB": {
+   "checked": [
+    "solana"
+   ],
+   "skipped": [
+    "ethereum: HTTP Error 403: Forbidden"
+   ],
+   "flags": [],
+   "chains": [
+    "ethereum",
+    "plume",
+    "solana"
+   ]
+  },
+  "BRSRV": {
+   "checked": [
+    "solana"
+   ],
+   "skipped": [
+    "ethereum: HTTP Error 403: Forbidden"
+   ],
+   "flags": [],
+   "chains": [
+    "ethereum",
+    "solana"
+   ]
+  },
+  "JLTXX": {
+   "checked": [
+    "solana"
+   ],
+   "skipped": [
+    "ethereum: HTTP Error 403: Forbidden"
+   ],
+   "flags": [],
+   "chains": [
+    "ethereum",
+    "solana"
+   ]
+  },
+  "IBENJI": {
+   "checked": [],
+   "skipped": [
+    "ethereum: HTTP Error 403: Forbidden"
+   ],
+   "flags": [],
+   "chains": [
+    "bsc",
+    "ethereum"
+   ]
+  },
+  "VBILL": {
+   "checked": [
+    "solana"
+   ],
+   "skipped": [
+    "ethereum: HTTP Error 403: Forbidden"
+   ],
+   "flags": [],
+   "chains": [
+    "avalanche",
+    "bsc",
+    "ethereum",
+    "solana"
+   ]
+  },
+  "MONY": {
+   "checked": [
+    "solana"
+   ],
+   "skipped": [
+    "ethereum: HTTP Error 403: Forbidden"
+   ],
+   "flags": [],
+   "chains": [
+    "ethereum",
+    "solana"
+   ]
+  },
+  "ACRED": {
+   "checked": [
+    "solana"
+   ],
+   "skipped": [
+    "ethereum: HTTP Error 403: Forbidden"
+   ],
+   "flags": [],
+   "chains": [
+    "aptos",
+    "avalanche",
+    "ethereum",
+    "ink",
+    "polygon",
+    "sei",
+    "solana"
+   ]
+  },
+  "JAAA": {
+   "checked": [],
+   "skipped": [
+    "ethereum: HTTP Error 403: Forbidden"
+   ],
+   "flags": [],
+   "chains": [
+    "avalanche",
+    "base",
+    "bsc",
+    "ethereum",
+    "monad"
+   ]
+  },
+  "STAC": {
+   "checked": [
+    "solana"
+   ],
+   "skipped": [
+    "ethereum: HTTP Error 403: Forbidden"
+   ],
+   "flags": [],
+   "chains": [
+    "ethereum",
+    "solana"
+   ]
+  },
+  "FDIT": {
+   "checked": [],
+   "skipped": [
+    "ethereum: HTTP Error 403: Forbidden"
+   ],
+   "flags": [],
+   "chains": [
+    "ethereum"
+   ]
+  },
+  "mTBILL": {
+   "checked": [],
+   "skipped": [
+    "ethereum: HTTP Error 403: Forbidden"
+   ],
+   "flags": [],
+   "chains": [
+    "base",
+    "ethereum",
+    "etherlink",
+    "oasis",
+    "plume",
+    "rootstock"
+   ]
+  },
+  "TBILL": {
+   "checked": [],
+   "skipped": [
+    "ethereum: HTTP Error 403: Forbidden"
+   ],
+   "flags": [],
+   "chains": [
+    "bsc",
+    "ethereum",
+    "xrpl"
    ]
   }
  }

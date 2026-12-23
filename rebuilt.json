@@ -10,5 +10,54 @@
    "approx": true,
    "how": "Rebuilt after the fact: Stellar by replaying issuer operations, EVM chains and Aptos read at their last block of the day, Solana from a later read."
   }
+ },
+ "BRSRV": {
+  "2026-09-30": {
+   "onchain": "50283481.56",
+   "approx": false,
+   "how": "Read after the fact at the last Ethereum block of the day (UTC). Nothing was issued on Solana or Tempo before 17 December 2026."
+  },
+  "2026-10-31": {
+   "onchain": "50438718.53",
+   "approx": false,
+   "how": "Read after the fact at the last Ethereum block of the day (UTC). Nothing was issued on Solana or Tempo before 17 December 2026."
+  },
+  "2026-11-30": {
+   "onchain": "50602921.35",
+   "approx": false,
+   "how": "Read after the fact at the last Ethereum block of the day (UTC). Nothing was issued on Solana or Tempo before 17 December 2026."
+  }
+ },
+ "WTGXX": {
+  "2026-06-30": {
+   "onchain": "717310528.474239632",
+   "approx": false,
+   "how": "Read after the fact, 23:59:59 UTC: six EVM chains at their last block of the day, Stellar and Solana from today's supply and every mint and burn since."
+  },
+  "2026-07-31": {
+   "onchain": "765307444.199470814",
+   "approx": false,
+   "how": "Read after the fact, 23:59:59 UTC: six EVM chains at their last block of the day, Stellar and Solana from today's supply and every mint and burn since."
+  },
+  "2026-08-31": {
+   "onchain": "1020262791.272911091",
+   "approx": false,
+   "how": "Read after the fact, 23:59:59 UTC: six EVM chains at their last block of the day, Stellar and Solana from today's supply and every mint and burn since."
+  },
+  "2026-09-30": {
+   "onchain": "1227434687.033578792",
+   "approx": false,
+   "how": "Read after the fact, 23:59:59 UTC: six EVM chains at their last block of the day, Stellar and Solana from today's supply and every mint and burn since."
+  },
+  "2026-10-31": {
+   "onchain": "668147929.181156020",
+   "approx": false,
+   "how": "Read after the fact, 23:59:59 UTC: six EVM chains at their last block of the day, Stellar and Solana from today's supply and every mint and burn since."
+  },
+  "2026-11-30": {
+   "onchain": "676393753.072485109",
+   "approx": false,
+   "how": "Read after the fact, 23:59:59 UTC: six EVM chains at their last block of the day, Stellar and Solana from today's supply and every mint and burn since."
+  }
  }
 }

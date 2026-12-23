@@ -50,16 +50,28 @@ def abi_string(hexdata):
     return raw[64:64 + length].decode(errors="replace")
 
 
+EVM_CONFIRMATIONS = 100  # Oasis Sapphire and Rootstock reject the finalized tag: read 100 blocks behind the latest head
+
+
+def evm_block(url):
+    """(block, label): the finalized block, or 100 confirmations behind the latest head where finalized is not a tag."""
+    try:
+        return int(jsonrpc(url, "eth_getBlockByNumber", ["finalized", False])["number"], 16), "finalized block"
+    except Exception:
+        latest = int(jsonrpc(url, "eth_getBlockByNumber", ["latest", False])["number"], 16)
+        return max(latest - EVM_CONFIRMATIONS, 0), f"head minus {EVM_CONFIRMATIONS} confirmations, block"
+
+
 def evm_head(url):
-    return int(jsonrpc(url, "eth_getBlockByNumber", ["finalized", False])["number"], 16)
+    return evm_block(url)[0]
 
 
 def read_evm(url, address, height=None):
-    block = hex(height) if height is not None else jsonrpc(url, "eth_getBlockByNumber", ["finalized", False])["number"]
-    call = lambda data: jsonrpc(url, "eth_call", [{"to": address, "data": data}, block])
+    block, label = (height, "block") if height is not None else evm_block(url)
+    call = lambda data: jsonrpc(url, "eth_call", [{"to": address, "data": data}, hex(block)])
     decimals = int(call(DECIMALS), 16)
     supply = Decimal(int(call(TOTAL_SUPPLY), 16)).scaleb(-decimals)
-    return {"name": abi_string(call(NAME)), "supply": supply, "at": f"finalized block {int(block, 16)}"}
+    return {"name": abi_string(call(NAME)), "supply": supply, "at": f"{label} {block}"}
 
 
 def read_solana(url, mint):
@@ -245,6 +257,8 @@ def check_token(token, expect_names, readers=READERS, sleep=time.sleep, heads=HE
                 if pin is None:
                     raise
                 got = {**read_with_retry(read, url, token["address"], sleep=sleep), "unpinned": True}  # this node could not serve the pinned height
+            if "scale" in token:  # e.g. XRPL TBL: 1000 ledger units = 1 TBILL
+                got["supply"] = got["supply"] / Decimal(token["scale"])
             reads.append({"rpc": url.split("/")[2], **got})
         except Exception as exc:
             errors.append(f"{url.split('/')[2]}: {exc}")
@@ -283,7 +297,7 @@ def run_fund(fund, cfg, taken):
         time.sleep(1)  # public RPCs rate-limit bursts
     extra = {}
     if rwa and cfg.get("rwa_slug"):  # null = rwa.xyz has no page yet (an unknown slug serves another asset's page)
-        rows, extra["rwa_updated"] = rwa.annotate(rows, cfg["rwa_slug"])
+        rows, extra["rwa_updated"] = rwa.annotate(rows, cfg["rwa_slug"], cfg.get("left_out", ()))
     if cfg.get("coingecko"):
         extra["coingecko"] = sources.coingecko(cfg["coingecko"])
     (HERE / "snapshots").mkdir(exist_ok=True)
