@@ -1,5 +1,5 @@
 {
- "taken": "2026-12-23T22:02Z",
+ "taken": "2026-12-24T22:14Z",
  "funds": {
   "BUIDL": {
    "checked": [
@@ -13,14 +13,14 @@
     {
      "chain": "solana",
      "holder": "HPgg3ymM5MuTK7DaL9SjqQhDvwouRkYaPzD2xTrR37k4",
-     "balance": "39440275.27",
+     "balance": "39444610.31",
      "name": "",
      "matches": [
       "arbitrum",
       "optimism"
      ],
      "exact": false,
-     "gap": "69929.690000",
+     "gap": "70260.800000",
      "why": "balance equals supply on arbitrum, optimism"
     }
    ],

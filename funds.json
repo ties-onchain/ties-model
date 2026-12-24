@@ -849,6 +849,26 @@
           "https://rpc.pharos.xyz"
         ],
         "single_ok": "Pharos has one public RPC (rpc.pharos.xyz, chainlist checked 2026-11-24); Centrifuge's own index lists this deployment"
+      },
+      {
+        "chain": "xlayer",
+        "class": "JTRSY",
+        "kind": "evm",
+        "address": "0xc18e6f730896971a79d748e8dea61067a9bc6040",
+        "rpcs": [
+          "https://rpc.xlayer.tech",
+          "https://xlayer.drpc.org"
+        ]
+      },
+      {
+        "chain": "arc",
+        "class": "JTRSY",
+        "kind": "evm",
+        "address": "0xc18e6f730896971a79d748e8dea61067a9bc6040",
+        "rpcs": [
+          "https://rpc.mainnet.arc.io",
+          "https://rpc.drpc.mainnet.arc.io"
+        ]
       }
     ],
     "coingecko": "janus-henderson-anemoy-treasury-fund",
@@ -2135,7 +2155,7 @@
     "what": "Janus Henderson's tokenized AAA CLO fund, issued through Centrifuge",
     "brand": "Janus Henderson",
     "full_name": "Janus Henderson Anemoy AAA CLO Fund",
-    "note": "A fund of AAA rated loans, not a money market fund, issued through Centrifuge. The tokens shown on Solana and Stellar are locked in two Ethereum accounts, so ties leaves those two chains out of the count: adding them would count 109.9M tokens twice",
+    "note": "A fund of AAA rated loans, not a money market fund, issued through Centrifuge. Two Ethereum accounts hold the same amounts as the tokens shown on Solana and Stellar, so ties leaves those two chains out of the count: adding them would most likely count 109.9M tokens twice",
     "expect_name": [
       "Janus Henderson"
     ],
@@ -2239,12 +2259,12 @@
       {
         "chain": "solana",
         "address": "AAAJXeGjpKu7W3X4QTSU4pm1Wbj4G2LPcdg7A6xJLLyG",
-        "why": "locked in an Ethereum account ties already counts"
+        "why": "an Ethereum account ties already counts holds the same amount"
       },
       {
         "chain": "stellar",
         "address": "CDV6U7OEVY6KUEJ4WNS63AYB6RFU3BAE7AZJOQ7LPH447C6NWUXEZZSO",
-        "why": "locked in an Ethereum account ties already counts"
+        "why": "an Ethereum account ties already counts holds the same amount"
       }
     ]
   },
