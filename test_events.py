@@ -685,6 +685,10 @@ class ProvidersTest(unittest.TestCase):
         self.assertEqual(events.providers(["down", "up"], rpc, sleep=lambda _s: None)("eth_blockNumber", []), "0x1")
         self.assertEqual(asked, ["down", "up"])
 
+    def test_a_node_that_forgot_the_block_is_left_for_the_next_one(self):  # Pocket, 25 Dec: result null, no error
+        rpc = lambda url, method, params: None if url == "pruned" else {"timestamp": "0x1"}
+        self.assertEqual(events.providers(["pruned", "full"], rpc, sleep=lambda _s: None)("eth_getBlockByNumber", ["0x1", False]), {"timestamp": "0x1"})
+
     def test_polygon_capture_survives_a_node_that_refuses_tls(self):
         """14 to 16 Dec 2026: the home DNS filter blocked the only Polygon log node, which shows up as a TLS alert."""
         config = json.loads((events.HERE / "funds.json").read_text())

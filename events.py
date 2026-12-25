@@ -100,7 +100,10 @@ def providers(urls, rpc=jsonrpc, sleep=time.sleep):
         def once():
             nonlocal url
             try:
-                return rpc(url, method, params)
+                answer = rpc(url, method, params)
+                if answer is None:  # a pruned node says "no such block" without an error: ask the next one
+                    raise RuntimeError(f"{method}: empty answer")
+                return answer
             except Exception:
                 url = next(turn)
                 raise

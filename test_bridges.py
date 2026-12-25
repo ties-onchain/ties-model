@@ -39,6 +39,29 @@ class EscrowTest(unittest.TestCase):
         self.assertEqual(res["skipped"], ["solana: 429"])
         self.assertEqual(res["flags"], [])
 
+    def test_a_source_that_is_down_keeps_its_flags_and_is_named_the_second_time(self):
+        f, g = {"chain": "ethereum", "holder": "0x1", "exact": True}, {"chain": "stellar", "holder": "G1", "exact": False}
+        down = {"skipped": ["ethereum: HTTP Error 403: Forbidden"], "flags": []}
+        self.assertEqual(bridges.unread_flags({"flags": [f, g]}, down), [f])
+        self.assertEqual(bridges.unread_flags({"flags": [f, g]}, {"skipped": []}), [])
+        self.assertEqual(bridges.unread_flags(None, down), [])
+        up, bad = {"funds": {"J": {"skipped": []}}}, {"funds": {"J": down, "NEW": down}}
+        self.assertEqual(bridges.blind(up, bad), {})
+        self.assertEqual(bridges.blind(bad, bad), {"ethereum": ["J", "NEW"]})
+
+    def test_ethereum_holders_from_the_list_and_the_node(self):
+        real = bridges.get, bridges.get_once, bridges.contract_name, bridges.time.sleep
+        bridges.get = lambda url: {"holders": [{"address": "0xa", "rawBalance": "1500000", "share": 99.9}, {"address": "0xb", "rawBalance": "1", "share": 0}]}
+        bridges.get_once = lambda url, payload: {"result": "0x6"}
+        bridges.contract_name, bridges.time.sleep = lambda a: "Escrow", lambda s: None
+        try:
+            self.assertEqual(bridges.holders_ethereum({"address": "0xt", "rpcs": ["n"]}), [("0xa", D("1.5"), "Escrow"), ("0xb", D("0.000001"), "")])
+            bridges.get = lambda url: {"holders": []}
+            with self.assertRaises(OSError):
+                bridges.holders_ethereum({"address": "0xt", "rpcs": ["n"]})
+        finally:
+            bridges.get, bridges.get_once, bridges.contract_name, bridges.time.sleep = real
+
 
 if __name__ == "__main__":
     unittest.main()

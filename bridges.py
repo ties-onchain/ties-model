@@ -4,7 +4,7 @@ Adding chains up is right only when tokens move between chains by burning on one
 locks tokens on chain A and mints copies on chain B leaves the locked tokens in A's supply: the copies on B are counted
 twice. The locked tokens sit at one address on A (the bridge's escrow), so: list the largest holders on A and flag any
 whose balance matches the supply of another chain, or of a set of other chains. Free holder lists exist for Ethereum
-(Blockscout), Stellar (Horizon) and Solana (largest accounts); the chains checked are named in the output.
+(Ethplorer), Stellar (Horizon) and Solana (largest accounts); the chains checked are named in the output.
 
     python3 bridges.py          -> writes bridges.json, prints one line per fund, exit 1 when a new exact match appears
 """
@@ -23,23 +23,45 @@ MATCH = Decimal("0.0025")  # an escrow equals the copies it backs; 0.25% allows 
 WORDS = ("bridge", "lockbox", "adapter", "escrow", "portal", "tokenpool", "ntt")  # contract names that hint at a lock
 
 
+def get_once(url, payload=None):
+    req = urllib.request.Request(url, json.dumps(payload).encode() if payload else None, UA)
+    return json.load(urllib.request.urlopen(req, timeout=30))
+
+
 def get(url, payload=None):
     for wait in (3, 10, 30, None):
         try:
-            req = urllib.request.Request(url, json.dumps(payload).encode() if payload else None, UA)
-            return json.load(urllib.request.urlopen(req, timeout=30))
+            return get_once(url, payload)
         except Exception:
             if wait is None:
                 raise
             time.sleep(wait)
 
 
+def contract_name(address):
+    """Name in the contract's verified source (Sourcify), '' for a plain address or an unverified contract."""
+    try:
+        req = urllib.request.Request(f"https://sourcify.dev/server/v2/contract/1/{address}?fields=compilation.name", None, UA)
+        return json.load(urllib.request.urlopen(req, timeout=15))["compilation"]["name"] or ""
+    except (OSError, KeyError, TypeError, ValueError):
+        return ""  # a name is only a hint; the balance match below does not need it
+
+
 def holders_ethereum(token):
-    """Top 50 holders from Blockscout: (address, balance, contract name or '')."""
-    base = f"https://eth.blockscout.com/api/v2/tokens/{token['address']}"
-    decimals = int(get(base)["decimals"])
-    return [(h["address"]["hash"], Decimal(int(h["value"])).scaleb(-decimals),
-             (h["address"].get("name") or "") if h["address"].get("is_contract") else "") for h in get(f"{base}/holders")["items"]]
+    """Top 100 holders from Ethplorer: (address, balance, contract name or ''). Blockscout refuses scripts since 20 Dec 2026."""
+    time.sleep(1.5)  # the free key allows 50 calls a minute
+    rows = get(f"https://api.ethplorer.io/getTopTokenHolders/{token['address']}?apiKey=freekey&limit=100")["holders"]
+    if not rows:
+        raise OSError("empty holder list")
+    for url in token["rpcs"]:
+        try:
+            decimals = int(get_once(url, {"jsonrpc": "2.0", "id": 1, "method": "eth_call", "params": [{"to": token["address"], "data": "0x313ce567"}, "latest"]})["result"], 16)
+            break
+        except Exception:
+            continue
+    else:
+        raise OSError("no Ethereum node gave the decimals")
+    return [(h["address"], Decimal(h["rawBalance"]).scaleb(-decimals), contract_name(h["address"]) if h["share"] >= 0.5 else "") for h in rows]
 
 
 def holders_stellar(token):
@@ -139,12 +161,33 @@ def main():
     for fund, cfg in config.items():
         if fund in latest:
             res = check_fund(cfg, latest[fund]["rows"])
+            res["flags"] += unread_flags(old["funds"].get(fund), res)
             out["funds"][fund] = res
             print(f"{fund}: checked {', '.join(res['checked']) or 'none'}; {len(res['flags'])} possible escrow(s)"
                   + "".join(f"\n  {f['chain']} {f['holder']} {f['balance']}: {f['why']}" for f in res["flags"])
                   + "".join(f"\n  not checked {s}" for s in res["skipped"]))
+    for chain, funds in sorted(blind(old, out).items()):
+        print(f"bridges: holder list failed two runs in a row on {chain}, {len(funds)} funds not checked: {', '.join(funds)}")
     (HERE / "bridges.json").write_text(json.dumps(out, indent=1) + "\n")
     return 1 if new_exact(old, out) else 0
+
+
+def skipped_chains(res):
+    return {s.split(":")[0] for s in (res or {}).get("skipped", [])}
+
+
+def unread_flags(old, res):
+    """A chain we could not read keeps its last flags: a source being down does not prove a double count is gone."""
+    return [f for f in (old or {}).get("flags", []) if f["chain"] in skipped_chains(res)]
+
+
+def blind(old, new):
+    """{chain: funds} skipped in this run and the one before: digest.py shows the line, so no source dies unseen."""
+    out = {}
+    for fund, res in new["funds"].items():
+        for chain in skipped_chains(res) & skipped_chains(old["funds"].get(fund)):
+            out.setdefault(chain, []).append(fund)
+    return out
 
 
 def new_exact(old, new):

@@ -14,7 +14,7 @@ Live output, every night: https://tiesonchain.com
 | Ondo OUSG | XRP Ledger, Ethereum, Polygon, Solana | none public daily; CoinGecko compared |
 | Janus Henderson JTRSY | Ethereum, Base, Stellar, Monad, Plume, BNB Chain, Arbitrum, Avalanche, Celo | none public daily; CoinGecko compared |
 
-These are the first seven. All 26 funds the page counts, with every address and where it came from, are in `funds.json`. `sources.py` reads CoinGecko's supply for the same fund, shown next to the chains on the page.
+Every address and where it came from is in `funds.json`. `sources.py` reads CoinGecko's supply for the same fund, shown next to the chains on the page.
 
 ## Two checks on the total
 

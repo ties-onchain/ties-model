@@ -78,13 +78,14 @@
         ],
         "events": {
           "rpcs": [
-            "https://bsc-mainnet.nodereal.io/v1/64a9df0874fb4a93b9d0a3849de012d3"
+            "https://bsc.api.pocket.network",
+            "https://56.rpc.thirdweb.com"
           ],
-          "span": 10000,
+          "span": 500,
           "one_query": true,
           "labels": false,
           "max_age_days": 1,
-          "note": "2026-12-20: switched from bsc.publicnode.com (now returns HTTP 403 requiring a paid Allnodes token for eth_getLogs) to NodeReal public BSC RPC (verified 8/8 HTTP 200 on 10k block eth_getLogs returning BUIDL transfer logs). Official dataseeds refuse eth_getLogs (-32005 limit exceeded); Etherscan v2 free tier excludes BNB Chain.",
+          "note": "2026-12-25: NodeReal's public key ran out of its monthly quota (HTTP 429), so Pocket and thirdweb read the logs. Both returned the archived transfers of 4, 10, 20 November and 10, 16 December exactly. Pocket's nodes accept 5,000 or 500 blocks, thirdweb 1,000, so 500 fits all. Official dataseeds refuse eth_getLogs, publicnode wants a paid token, Etherscan v2 free tier excludes BNB Chain.",
           "lost_days": {
             "2026-11-16": "archived as empty by a node that had pruned its logs (supply moved, events 0); no free BNB Chain log source keeps that day (checked 2026-11-20)",
             "2026-11-17": "archived as empty by a node that had pruned its logs (supply moved, events 0); no free BNB Chain log source keeps that day (checked 2026-11-20)",
@@ -2475,6 +2476,31 @@
         ],
         "rwa_address": "rB56JZWRKvpWNeyqM3QYfZwW4fS9YEyPWM",
         "scale": 1000
+      }
+    ]
+  },
+  "VLTXX": {
+    "label": "VanEck VLTXX",
+    "what": "VanEck's tokenized US government money market fund",
+    "brand": "VanEck",
+    "full_name": "VanEck Automated U.S. Government Liquidity Trust",
+    "note": "The tokens are called VAULT, one token is one fund share. In its first week half of the fund was held as book-entry shares that are on no chain, so the tokens are not the whole fund. Not the same fund as VBILL",
+    "expect_name": [
+      "VanEck Automated U.S. Government Liquidity Trust"
+    ],
+    "rwa_slug": null,
+    "address_source": "Superstate, the fund's transfer agent, prints the address on superstate.com/assets/vault; cross-checked on-chain on 2026-12-25 (token name, two nodes); the supply matches the Ethereum line of the split Superstate prints there",
+    "issuer": "VanEck, via Superstate",
+    "tokens": [
+      {
+        "chain": "ethereum",
+        "class": "VAULT",
+        "kind": "evm",
+        "address": "0x85218Cc5416de2DA976490a921fADb5Da701f539",
+        "rpcs": [
+          "https://ethereum-rpc.publicnode.com",
+          "https://eth.drpc.org"
+        ]
       }
     ]
   }
