@@ -1,5 +1,5 @@
 {
- "taken": "2026-12-25T22:17Z",
+ "taken": "2026-12-26T22:05Z",
  "funds": {
   "BUIDL": {
    "checked": [
@@ -445,6 +445,16 @@
    ]
   },
   "VLTXX": {
+   "checked": [
+    "ethereum"
+   ],
+   "skipped": [],
+   "flags": [],
+   "chains": [
+    "ethereum"
+   ]
+  },
+  "IROXX": {
    "checked": [
     "ethereum"
    ],

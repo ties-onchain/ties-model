@@ -85,24 +85,7 @@
           "one_query": true,
           "labels": false,
           "max_age_days": 1,
-          "note": "2026-12-25: NodeReal's public key ran out of its monthly quota (HTTP 429), so Pocket and thirdweb read the logs. Both returned the archived transfers of 4, 10, 20 November and 10, 16 December exactly. Pocket's nodes accept 5,000 or 500 blocks, thirdweb 1,000, so 500 fits all. Official dataseeds refuse eth_getLogs, publicnode wants a paid token, Etherscan v2 free tier excludes BNB Chain.",
-          "lost_days": {
-            "2026-11-16": "archived as empty by a node that had pruned its logs (supply moved, events 0); no free BNB Chain log source keeps that day (checked 2026-11-20)",
-            "2026-11-17": "archived as empty by a node that had pruned its logs (supply moved, events 0); no free BNB Chain log source keeps that day (checked 2026-11-20)",
-            "2026-11-18": "archived as empty by a node that had pruned its logs (supply moved, events 0); no free BNB Chain log source keeps that day (checked 2026-11-20)",
-            "2026-11-25": "not captured: bsc.publicnode.com cut eth_getLogs to 10,000 blocks and the capture failed every morning; by the fix (9 Dec) the node had pruned the day; no free BNB Chain log source keeps it",
-            "2026-11-26": "not captured: bsc.publicnode.com cut eth_getLogs to 10,000 blocks and the capture failed every morning; by the fix (9 Dec) the node had pruned the day; no free BNB Chain log source keeps it",
-            "2026-11-27": "not captured: bsc.publicnode.com cut eth_getLogs to 10,000 blocks and the capture failed every morning; by the fix (9 Dec) the node had pruned the day; no free BNB Chain log source keeps it",
-            "2026-11-28": "not captured: bsc.publicnode.com cut eth_getLogs to 10,000 blocks and the capture failed every morning; by the fix (9 Dec) the node had pruned the day; no free BNB Chain log source keeps it",
-            "2026-11-29": "not captured: bsc.publicnode.com cut eth_getLogs to 10,000 blocks and the capture failed every morning; by the fix (9 Dec) the node had pruned the day; no free BNB Chain log source keeps it",
-            "2026-11-30": "not captured: bsc.publicnode.com cut eth_getLogs to 10,000 blocks and the capture failed every morning; by the fix (9 Dec) the node had pruned the day; no free BNB Chain log source keeps it",
-            "2026-12-01": "not captured: bsc.publicnode.com cut eth_getLogs to 10,000 blocks and the capture failed every morning; by the fix (9 Dec) the node had pruned the day; no free BNB Chain log source keeps it",
-            "2026-12-02": "not captured: bsc.publicnode.com cut eth_getLogs to 10,000 blocks and the capture failed every morning; by the fix (9 Dec) the node had pruned the day; no free BNB Chain log source keeps it",
-            "2026-12-03": "not captured: bsc.publicnode.com cut eth_getLogs to 10,000 blocks and the capture failed every morning; by the fix (9 Dec) the node had pruned the day; no free BNB Chain log source keeps it",
-            "2026-12-04": "not captured: bsc.publicnode.com cut eth_getLogs to 10,000 blocks and the capture failed every morning; by the fix (9 Dec) the node had pruned the day; no free BNB Chain log source keeps it",
-            "2026-12-05": "not captured: bsc.publicnode.com cut eth_getLogs to 10,000 blocks and the capture failed every morning; by the fix (9 Dec) the node had pruned the day; no free BNB Chain log source keeps it",
-            "2026-12-06": "not captured: bsc.publicnode.com cut eth_getLogs to 10,000 blocks and the capture failed every morning; by the fix (9 Dec) the node had pruned the day; no free BNB Chain log source keeps it"
-          }
+          "note": "2026-12-25: NodeReal's public key ran out of its monthly quota (HTTP 429), so Pocket and thirdweb read the logs. Both returned the archived transfers of 4, 10, 20 November and 10, 16 December exactly. Pocket's nodes accept 5,000 or 500 blocks, thirdweb 1,000, so 500 fits all. Official dataseeds refuse eth_getLogs, publicnode wants a paid token, Etherscan v2 free tier excludes BNB Chain."
         }
       },
       {
@@ -1148,6 +1131,16 @@
           "https://api.mainnet-beta.solana.com",
           "https://solana-mainnet.gateway.tatum.io"
         ]
+      },
+      {
+        "chain": "solana",
+        "class": "USTBL-EUR",
+        "kind": "solana",
+        "address": "Gy3Z9BuZAXHgtcXTyViwPu1dSvps82G3PSBaCRbFSRgz",
+        "rpcs": [
+          "https://api.mainnet-beta.solana.com",
+          "https://solana-mainnet.gateway.tatum.io"
+        ]
       }
     ],
     "issuer": "Spiko",
@@ -1318,6 +1311,16 @@
           "https://api.mainnet-beta.solana.com",
           "https://solana-mainnet.gateway.tatum.io"
         ]
+      },
+      {
+        "chain": "solana",
+        "class": "UKTBL-EUR",
+        "kind": "solana",
+        "address": "BF1LXDCrm4eHMssw5wrYHeT3Q2b139E5wLxKLWJEZXtU",
+        "rpcs": [
+          "https://api.mainnet-beta.solana.com",
+          "https://solana-mainnet.gateway.tatum.io"
+        ]
       }
     ],
     "issuer": "Spiko",
@@ -1331,12 +1334,12 @@
     "what": "the tokenized overnight swap fund of Spiko and Amundi",
     "brand": "Spiko",
     "full_name": "Spiko Amundi Overnight Swap Fund",
-    "note": "Issued by Spiko, a French SICAV (EU UCITS). Its prospectus names these contracts as the shareholder register of each share class. Its Solana tokens (204M on the first read) are counted since 23 Dec 2026, so earlier totals are without them",
+    "note": "Issued by Spiko, a French SICAV (EU UCITS). Its prospectus names these contracts as the shareholder register of each share class. Its Solana tokens (204M on the first read) are counted since 23 Dec 2026, so earlier totals are without them. The same goes for its UK tokens on Arbitrum (66M on the first read), which exist since 21 Oct 2026 and are counted since 26 Dec 2026",
     "expect_name": [
       "Spiko"
     ],
     "rwa_slug": "SAFO",
-    "address_source": "Spiko SICAV prospectus (May 2026, copy filed with Bulgaria's FSC: fsc.bg/wp-content/uploads/2026/06/5-prospectus_spiko_sicav_en-add.pdf), section 3.2.4: public addresses of the share register per share class, parsed 2026-12-09. Solana from Spiko's own list (docs.spiko.io/documentation/tokenization/addresses, read 2026-12-23), the prospectus of May is older than Solana",
+    "address_source": "Spiko SICAV prospectus (May 2026, copy filed with Bulgaria's FSC: fsc.bg/wp-content/uploads/2026/06/5-prospectus_spiko_sicav_en-add.pdf), section 3.2.4: public addresses of the share register per share class, parsed 2026-12-09. Solana from Spiko's own list (docs.spiko.io/documentation/tokenization/addresses, read 2026-12-23), the prospectus of May is older than Solana. The UK tokens and gbpSAFOd on Arbitrum from Spiko's public API (public-api.spiko.io/v0/share-classes/, read 2026-12-25), two nodes agree",
     "tokens": [
       {
         "chain": "ethereum",
@@ -1677,6 +1680,56 @@
           "https://api.mainnet-beta.solana.com",
           "https://solana-mainnet.gateway.tatum.io"
         ]
+      },
+      {
+        "chain": "arbitrum",
+        "class": "SAFO-EUR-UK",
+        "kind": "evm",
+        "address": "0x59dbe110efbc17e8e9b18d23de2abb2aba1f6665",
+        "rpcs": [
+          "https://arb1.arbitrum.io/rpc",
+          "https://arb-pokt.nodies.app"
+        ]
+      },
+      {
+        "chain": "arbitrum",
+        "class": "SAFO-USD-UK",
+        "kind": "evm",
+        "address": "0x6a47a9091f2ca880a9ae291e2232d9302da11745",
+        "rpcs": [
+          "https://arb1.arbitrum.io/rpc",
+          "https://arb-pokt.nodies.app"
+        ]
+      },
+      {
+        "chain": "arbitrum",
+        "class": "SAFO-GBP-UK",
+        "kind": "evm",
+        "address": "0x541b1c34fb941cdee6d400d06e27240d9c4e10d8",
+        "rpcs": [
+          "https://arb1.arbitrum.io/rpc",
+          "https://arb-pokt.nodies.app"
+        ]
+      },
+      {
+        "chain": "arbitrum",
+        "class": "SAFO-CHF-UK",
+        "kind": "evm",
+        "address": "0x2f44bfa164df2f8cda61c4f1e7355b77cd0f81f8",
+        "rpcs": [
+          "https://arb1.arbitrum.io/rpc",
+          "https://arb-pokt.nodies.app"
+        ]
+      },
+      {
+        "chain": "arbitrum",
+        "class": "SAFO-GBP-D",
+        "kind": "evm",
+        "address": "0x8713e9d0703ca1cb01fc452f2b9fef2b9bd29871",
+        "rpcs": [
+          "https://arb1.arbitrum.io/rpc",
+          "https://arb-pokt.nodies.app"
+        ]
       }
     ],
     "issuer": "Spiko",
@@ -1686,7 +1739,12 @@
       "SAFO-USD": "USD",
       "SAFO-USD-D": "USD",
       "SAFO-GBP": "GBP",
-      "SAFO-CHF": "CHF"
+      "SAFO-CHF": "CHF",
+      "SAFO-EUR-UK": "EUR",
+      "SAFO-USD-UK": "USD",
+      "SAFO-GBP-UK": "GBP",
+      "SAFO-CHF-UK": "CHF",
+      "SAFO-GBP-D": "GBP"
     }
   },
   "WTGXX": {
@@ -2497,6 +2555,31 @@
         "class": "VAULT",
         "kind": "evm",
         "address": "0x85218Cc5416de2DA976490a921fADb5Da701f539",
+        "rpcs": [
+          "https://ethereum-rpc.publicnode.com",
+          "https://eth.drpc.org"
+        ]
+      }
+    ]
+  },
+  "IROXX": {
+    "label": "Invesco IROXX",
+    "what": "Invesco's tokenized reserves fund for stablecoin issuers",
+    "brand": "Invesco",
+    "full_name": "Invesco Stablecoin Reserves Onchain Fund",
+    "note": "One token is one fund share. A very small part of the fund is held as book-entry shares that are on no chain. Not the same fund as USTB, which Invesco also manages",
+    "expect_name": [
+      "Invesco Stablecoin Reserves Onchain Fund"
+    ],
+    "rwa_slug": null,
+    "address_source": "Superstate, the fund's transfer agent, prints the address on superstate.com/assets/iroxx; cross-checked on-chain on 2026-12-26 (token name, two nodes); the supply matches the Ethereum line of the split Superstate prints there",
+    "issuer": "Invesco, via Superstate",
+    "tokens": [
+      {
+        "chain": "ethereum",
+        "class": "IROXX",
+        "kind": "evm",
+        "address": "0x216099c3F392c870e47eAD51EF9376A57bc77AdF",
         "rpcs": [
           "https://ethereum-rpc.publicnode.com",
           "https://eth.drpc.org"
