@@ -182,7 +182,16 @@
         "rpcs": [
           "https://rpc.adifoundation.ai/",
           "https://adi.drpc.org"
-        ]
+        ],
+        "events": {
+          "rpcs": [
+            "https://rpc.adifoundation.ai/"
+          ],
+          "span": 9000,
+          "one_query": true,
+          "labels": false,
+          "note": "2026-12-27: one log node only, drpc's free plan stops at 100 blocks. All mints since the contract appeared on 4 December add up to its supply exactly (299,796.18), and the nightly closure compares both."
+        }
       }
     ],
     "label": "BlackRock BUIDL",
@@ -343,7 +352,14 @@
     "coingecko_ignore": {
       "0x4705f33d665762a5371d3b8786e63749814e749295ea73269b379c84b756d83a": "Franklin fund_token management object (FundManagement, ManagedShareHolders resources), not the supply-carrying fungible asset; ties reads 0x1005... (checked 2026-11-20)"
     },
-    "issuer": "Franklin Templeton"
+    "issuer": "Franklin Templeton",
+    "left_out": [
+      {
+        "chain": "aptos",
+        "address": "0x7b5e9cac3433e9202f28527f707c89e1e47b19de2c33e4db9521a63ad219b739",
+        "why": "an earlier BENJI token object on Aptos whose supply is 0 on chain; the live one, 0x1005..., is counted (checked 2026-12-27)"
+      }
+    ]
   },
   "EUTBL": {
     "label": "Spiko EUTBL",
@@ -830,9 +846,9 @@
         "kind": "evm",
         "address": "0xc18e6f730896971a79d748e8dea61067a9bc6040",
         "rpcs": [
-          "https://rpc.pharos.xyz"
-        ],
-        "single_ok": "Pharos has one public RPC (rpc.pharos.xyz, chainlist checked 2026-11-24); Centrifuge's own index lists this deployment"
+          "https://rpc.pharos.xyz",
+          "https://pharos.drpc.org"
+        ]
       },
       {
         "chain": "xlayer",
@@ -2318,12 +2334,12 @@
       {
         "chain": "solana",
         "address": "AAAJXeGjpKu7W3X4QTSU4pm1Wbj4G2LPcdg7A6xJLLyG",
-        "why": "an Ethereum account ties already counts holds the same amount"
+        "why": "an Ethereum account ties already counts holds the same amount (checked 2026-12-23)"
       },
       {
         "chain": "stellar",
         "address": "CDV6U7OEVY6KUEJ4WNS63AYB6RFU3BAE7AZJOQ7LPH447C6NWUXEZZSO",
-        "why": "an Ethereum account ties already counts holds the same amount"
+        "why": "an Ethereum account ties already counts holds the same amount (checked 2026-12-23)"
       }
     ]
   },

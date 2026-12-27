@@ -438,6 +438,11 @@ class SorobanEventsTest(unittest.TestCase):
         self.assertFalse(events.classifiable([{"kind": "soroban", "events": {}}, {"kind": "evm"}]))
         self.assertTrue(events.classifiable([{"kind": "evm", "events": {}}, {"kind": "aptos", "events": {}}]))
 
+    def test_benji_and_buidl_keep_their_event_pages(self):
+        """23 to 26 Dec 2026: BUIDL on ADI was added without a reader and its daily pages stopped without a word."""
+        funds = json.loads((events.HERE / "funds.json").read_text())
+        self.assertEqual([f for f in ("BENJI", "BUIDL") if not events.classifiable(funds[f]["tokens"])], [])
+
     def test_closure_keeps_two_share_classes_on_one_chain_apart(self):
         snap = lambda taken, a, b: {"taken": taken, "rows": [{"chain": "ethereum", "class": "F", "supply": a, "reads": [{"at": "finalized block 20"}]},
                                                              {"chain": "ethereum", "class": "F-I", "supply": b, "reads": [{"at": "finalized block 20"}]}]}

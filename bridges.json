@@ -1,5 +1,5 @@
 {
- "taken": "2026-12-26T22:05Z",
+ "taken": "2026-12-27T22:06Z",
  "funds": {
   "BUIDL": {
    "checked": [
@@ -201,21 +201,7 @@
     "solana"
    ],
    "skipped": [],
-   "flags": [
-    {
-     "chain": "ethereum",
-     "holder": "0xdd82875f0840aad58a455a70b88eed9f59cec7c7",
-     "balance": "33935662.44937",
-     "name": "GnosisSafeProxy",
-     "matches": [
-      "base",
-      "stellar"
-     ],
-     "exact": false,
-     "gap": "75782.48703",
-     "why": "balance equals supply on base, stellar"
-    }
-   ],
+   "flags": [],
    "chains": [
     "arbitrum",
     "base",
