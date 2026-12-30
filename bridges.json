@@ -1,5 +1,5 @@
 {
- "taken": "2026-12-29T22:09Z",
+ "taken": "2026-12-30T22:07Z",
  "funds": {
   "BUIDL": {
    "checked": [
@@ -10,8 +10,23 @@
    "flags": [
     {
      "chain": "ethereum",
+     "holder": "0x491edfb0b8b608044e227225c715981a30f3a44e",
+     "balance": "650432992.710000",
+     "name": "ALMProxy",
+     "matches": [
+      "aptos",
+      "arbitrum",
+      "avalanche",
+      "bsc"
+     ],
+     "exact": false,
+     "gap": "921442.885000",
+     "why": "balance equals supply on aptos, arbitrum, avalanche, bsc"
+    },
+    {
+     "chain": "ethereum",
      "holder": "0x2e187b8af634aada639789e1bf3b5b402d1ac4a8",
-     "balance": "642948848.290000",
+     "balance": "643020627.100000",
      "name": "",
      "matches": [
       "aptos",
@@ -20,35 +35,20 @@
       "solana"
      ],
      "exact": false,
-     "gap": "1321138.680000",
+     "gap": "1320544.120000",
      "why": "balance equals supply on aptos, avalanche, optimism, solana"
-    },
-    {
-     "chain": "ethereum",
-     "holder": "0x491edfb0b8b608044e227225c715981a30f3a44e",
-     "balance": "600405963.390000",
-     "name": "ALMProxy",
-     "matches": [
-      "avalanche",
-      "polygon",
-      "solana",
-      "tempo"
-     ],
-     "exact": false,
-     "gap": "1469242.390000",
-     "why": "balance equals supply on avalanche, polygon, solana, tempo"
     },
     {
      "chain": "solana",
      "holder": "HPgg3ymM5MuTK7DaL9SjqQhDvwouRkYaPzD2xTrR37k4",
-     "balance": "39466472.02",
+     "balance": "39470845.89",
      "name": "",
      "matches": [
       "arbitrum",
       "optimism"
      ],
      "exact": false,
-     "gap": "71917.340000",
+     "gap": "72248.960000",
      "why": "balance equals supply on arbitrum, optimism"
     }
    ],
