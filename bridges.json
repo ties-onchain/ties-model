@@ -1,5 +1,5 @@
 {
- "taken": "2026-12-31T22:07Z",
+ "taken": "2027-01-01T22:09Z",
  "funds": {
   "BUIDL": {
    "checked": [
@@ -204,13 +204,13 @@
     {
      "chain": "ethereum",
      "holder": "0xdd82875f0840aad58a455a70b88eed9f59cec7c7",
-     "balance": "34652148.83079",
+     "balance": "34738767.82091",
      "name": "GnosisSafeProxy",
      "matches": [
       "arbitrum"
      ],
      "exact": false,
-     "gap": "82285.32914",
+     "gap": "4333.66098",
      "why": "balance equals supply on arbitrum"
     }
    ],
